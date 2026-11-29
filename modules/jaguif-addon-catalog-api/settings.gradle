@@ -2,8 +2,11 @@ rootProject.name = 'jaguif-addon-catalog-api'
 
 if (rootProject.path == ':') {
     include ':core:jaguif-core'
+    include ':core:jaguif-basic'
+    include ':core:jaguif-addon'
     include ':modules:jaguif-utils'
     include ':modules:jaguif-addon-manager-api'
+    include ':modules:jaguif-addon-update-api'
     include ':modules:jaguif-contribution-api'
     include ':modules:jaguif-context-api'
     include ':modules:jaguif-tabpages-api'
