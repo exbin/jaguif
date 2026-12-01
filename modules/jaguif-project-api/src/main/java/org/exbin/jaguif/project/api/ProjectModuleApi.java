@@ -32,19 +32,57 @@ public interface ProjectModuleApi extends Module {
     public static String PROJECT_SUBMENU_ID = MenuModuleApi.MAIN_MENU_ID + "/File";
     public static final String PROJECT_MENU_GROUP_ID = MODULE_ID + ".projectMenuGroup";
 
+    /**
+     * Registers project category.
+     *
+     * @param projectCategory project category
+     */
     void registerProjectCategory(ProjectCategory projectCategory);
 
+    /**
+     * Registers project type.
+     *
+     * @param projectType project type
+     */
     void registerProjectType(ProjectType projectType);
 
+    /**
+     * Returns registered project categories.
+     *
+     * @return project categories
+     */
     Collection<ProjectCategory> getProjectCategories();
 
+    /**
+     * Returns registered project types.
+     *
+     * @return project types
+     */
     Collection<ProjectType> getProjectTypes();
 
-    void registerMenuFileHandlingActions();
+    /**
+     * Registers file menu actions.
+     */
+    void registerMenuFileMenuActions();
 
+    /**
+     * Creates new project action.
+     *
+     * @return new project action
+     */
     AbstractAction createNewProjectAction();
 
+    /**
+     * Creates open project action.
+     *
+     * @return open project action
+     */
     AbstractAction createOpenProjectAction();
 
+    /**
+     * Returns save project action.
+     *
+     * @return save project action
+     */
     AbstractAction createSaveProjectAction();
 }

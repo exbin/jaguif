@@ -22,9 +22,12 @@ import java.util.ResourceBundle;
 import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NullMarked;
 import org.exbin.jaguif.App;
+import org.exbin.jaguif.context.api.ContextChange;
+import org.exbin.jaguif.context.api.ContextChangeRegistration;
 import org.exbin.jaguif.contribution.api.GroupSequenceContributionRule;
 import org.exbin.jaguif.contribution.api.PositionSequenceContributionRule;
 import org.exbin.jaguif.contribution.api.SequenceContribution;
+import org.exbin.jaguif.document.api.ContextDocument;
 import org.exbin.jaguif.project.action.NewProjectAction;
 import org.exbin.jaguif.project.action.OpenProjectAction;
 import org.exbin.jaguif.project.action.SaveProjectAction;
@@ -37,6 +40,10 @@ import org.exbin.jaguif.menu.api.MenuDefinitionManagement;
 import org.exbin.jaguif.project.contribution.NewProjectContribution;
 import org.exbin.jaguif.project.contribution.OpenProjectContribution;
 import org.exbin.jaguif.project.contribution.SaveProjectContribution;
+import org.exbin.jaguif.sidebar.api.ComponentSideBarContribution;
+import org.exbin.jaguif.sidebar.api.SideBarComponent;
+import org.exbin.jaguif.sidebar.api.SideBarDefinitionManagement;
+import org.exbin.jaguif.sidebar.api.SideBarModuleApi;
 
 /**
  * Implementation of framework project module.
@@ -44,8 +51,10 @@ import org.exbin.jaguif.project.contribution.SaveProjectContribution;
 @NullMarked
 public class ProjectModule implements ProjectModuleApi {
 
+    public static final String SIDEBAR_COMPONENT_ID = "project";
     private java.util.ResourceBundle resourceBundle = null;
 
+    private ProjectSideBarComponent sideBarComponent;
     private static final List<ProjectCategory> projectCategories = new ArrayList<>();
     private static final List<ProjectType> projectTypes = new ArrayList<>();
 
@@ -77,7 +86,7 @@ public class ProjectModule implements ProjectModuleApi {
 
     @Override
     public void registerProjectType(ProjectType projectType) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        projectTypes.add(projectType);
     }
 
     @Override
@@ -91,7 +100,7 @@ public class ProjectModule implements ProjectModuleApi {
     }
 
     @Override
-    public void registerMenuFileHandlingActions() {
+    public void registerMenuFileMenuActions() {
         MenuModuleApi menuModule = App.getModule(MenuModuleApi.class);
         MenuDefinitionManagement mgmt = menuModule.getMainMenuDefinition(PROJECT_SUBMENU_ID, MODULE_ID);
         SequenceContribution contribution = mgmt.registerMenuGroup(PROJECT_MENU_GROUP_ID);
@@ -136,5 +145,37 @@ public class ProjectModule implements ProjectModuleApi {
         }
 
         return null;
+    }
+
+    public void registerSideBar() {
+        getResourceBundle();
+        SideBarModuleApi sideBarModule = App.getModule(SideBarModuleApi.class);
+        SideBarDefinitionManagement sideBarManager = sideBarModule.getMainSideBarDefinition(SideBarModuleApi.MODULE_ID);
+        sideBarManager.registerSideBarContribution(new ComponentSideBarContribution() {
+            @Override
+            public String getContributionId() {
+                return SIDEBAR_COMPONENT_ID;
+            }
+            
+            @Override
+            public SideBarComponent createComponent() {
+                sideBarComponent = new ProjectSideBarComponent();
+                sideBarComponent.putValue(SideBarComponent.KEY_ID, SIDEBAR_COMPONENT_ID);
+                //sideBarComponent.putValue(SideBarComponent.KEY_NAME, "KT");
+                sideBarComponent.putValue(SideBarComponent.KEY_ICON, new javax.swing.ImageIcon(getClass().getResource(resourceBundle.getString("projectSideBarComponent.icon"))));
+                sideBarComponent.putValue(SideBarComponent.KEY_TOOLTIP, resourceBundle.getString("projectSideBarComponent.toolTip"));
+                sideBarComponent.putValue(SideBarComponent.KEY_CONTEXT_CHANGE, new ContextChange() {
+                    @Override
+                    public void register(ContextChangeRegistration registrar) {
+                        registrar.registerChangeListener(ContextDocument.class, (instance) -> {
+                            /* if (instance instanceof ProjectDocument) {
+                                sideBarComponent.setActiveDocument((ProjectDocument) instance);
+                            } */
+                        });
+                    }
+                });
+                return sideBarComponent;
+            }
+        });
     }
 }

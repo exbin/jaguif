@@ -16,6 +16,7 @@ if (rootProject.path == ':') {
     include ':modules:jaguif-options-api'
     include ':modules:jaguif-options-settings-api'
     include ':modules:jaguif-project-api'
+    include ':modules:jaguif-sidebar-api'
     include ':modules:jaguif-utils'
     include ':modules:jaguif-window-api'
 }

@@ -29,7 +29,7 @@ import org.exbin.jaguif.frame.api.FrameModuleApi;
 import org.exbin.jaguif.window.api.WindowModuleApi;
 import org.exbin.jaguif.project.api.ProjectModuleApi;
 import org.exbin.jaguif.project.gui.NewProjectPanel;
-import org.exbin.jaguif.project.model.ProjectTreeModel;
+import org.exbin.jaguif.project.model.ProjectCategoriesTreeModel;
 import org.exbin.jaguif.utils.ActionUtils;
 import org.exbin.jaguif.window.api.WindowHandler;
 import org.exbin.jaguif.window.api.gui.DefaultControlPanel;
@@ -69,7 +69,7 @@ public class NewProjectAction extends AbstractAction {
         windowModule.addHeaderPanel(dialog.getWindow(), newProjectPanel.getClass(), newProjectPanel.getResourceBundle());
         windowModule.setWindowTitle(dialog, newProjectPanel.getResourceBundle());
 
-        ProjectTreeModel projectTreeModel = new ProjectTreeModel(projectModule.getProjectCategories());
+        ProjectCategoriesTreeModel projectTreeModel = new ProjectCategoriesTreeModel(projectModule.getProjectCategories());
         newProjectPanel.setCategoryModel(projectTreeModel);
         controlPanel.setController((DefaultControlController.ControlActionType actionType) -> {
             if (actionType == DefaultControlController.ControlActionType.OK) {

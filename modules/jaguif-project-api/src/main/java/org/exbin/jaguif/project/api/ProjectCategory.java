@@ -26,7 +26,7 @@ import org.jspecify.annotations.NullMarked;
 public interface ProjectCategory {
 
     /**
-     * Slash separated identifier.
+     * Returns slash separated identifier.
      *
      * @return identifier
      */

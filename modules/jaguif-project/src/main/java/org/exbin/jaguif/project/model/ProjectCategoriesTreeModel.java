@@ -23,14 +23,14 @@ import javax.swing.tree.TreePath;
 import org.exbin.jaguif.project.api.ProjectCategory;
 
 /**
- * Tree model for projects.
+ * Tree model for project categories.
  */
 @NullMarked
-public class ProjectTreeModel implements TreeModel {
+public class ProjectCategoriesTreeModel implements TreeModel {
 
     private final Collection<ProjectCategory> categories;
 
-    public ProjectTreeModel(Collection<ProjectCategory> categories) {
+    public ProjectCategoriesTreeModel(Collection<ProjectCategory> categories) {
         this.categories = categories;
     }
 
@@ -73,5 +73,4 @@ public class ProjectTreeModel implements TreeModel {
     public void removeTreeModelListener(TreeModelListener l) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
-
 }
