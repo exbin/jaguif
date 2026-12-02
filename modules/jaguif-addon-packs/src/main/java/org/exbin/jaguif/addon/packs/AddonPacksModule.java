@@ -27,7 +27,7 @@ import org.exbin.jaguif.tabpages.api.TabPagesDefinitionManagement;
 import org.exbin.jaguif.tabpages.api.TabPagesModuleApi;
 
 /**
- * Addon manager with support for packs.
+ * Addon manager extension for support for packs.
  */
 @NullMarked
 public class AddonPacksModule implements Module {

@@ -24,37 +24,37 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public interface AddonUpdateChangesManagement {
 
-    List<String> getInstallAddons();
+    List<String> getToInstallAddons();
 
-    List<String> getRemoveAddons();
+    List<String> getToRemoveAddons();
 
-    List<String> getUpdateFiles();
+    List<String> getToUpdateFiles();
 
-    List<String> getRemoveFiles();
+    List<String> getToRemoveFiles();
 
-    void addInstallAddon(String addonId);
+    void addToInstallAddon(String addonId);
 
-    void removeInstallAddon(String addonId);
+    void removeToInstallAddon(String addonId);
 
-    boolean hasInstallAddon(String addonId);
+    boolean hasToInstallAddon(String addonId);
 
-    void addRemoveAddon(String addonId);
+    void addToRemoveAddon(String addonId);
 
-    void removeRemoveAddon(String addonId);
+    void removeToRemoveAddon(String addonId);
 
-    boolean hasRemoveAddon(String addonId);
+    boolean hasToRemoveAddon(String addonId);
 
-    void addUpdateFile(String fileName);
+    void addToUpdateFile(String fileName);
 
-    void removeUpdateFile(String fileName);
+    void removeToUpdateFile(String fileName);
 
-    boolean hasUpdateFile(String fileName);
+    boolean hasToUpdateFile(String fileName);
 
-    void addRemoveFile(String fileName);
+    void addToRemoveFile(String fileName);
 
-    void removeRemoveFile(String fileName);
+    void removeToRemoveFile(String fileName);
 
-    boolean hasRemoveFile(String fileName);
+    boolean hasToRemoveFile(String fileName);
 
     void readConfig();
 

@@ -17,7 +17,6 @@ package org.exbin.jaguif.addon.catalog;
 
 import org.jspecify.annotations.NullMarked;
 import org.exbin.jaguif.App;
-import org.exbin.jaguif.ModuleUtils;
 import org.exbin.jaguif.addon.catalog.api.AddonCatalogModuleApi;
 import org.exbin.jaguif.addon.catalog.page.AddonsCatalogPage;
 import org.exbin.jaguif.addon.catalog.service.DefaultAddonCatalogService;
@@ -36,7 +35,7 @@ import org.exbin.jaguif.tabpages.api.TabPagesModuleApi;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Addon manager module.
+ * Addon manager catalog extension module.
  */
 @NullMarked
 public class AddonCatalogModule implements AddonCatalogModuleApi {
@@ -48,14 +47,17 @@ public class AddonCatalogModule implements AddonCatalogModuleApi {
     public AddonCatalogModule() {
     }
 
+    @Override
     public String getAddonServiceUrl() {
         return catalogPageUrl + (devMode ? "addon-dev/" : "addon/");
     }
 
+    @Override
     public String getCatalogPageUrl() {
         return catalogPageUrl;
     }
 
+    @Override
     public void setCatalogPageUrl(String catalogPageUrl) {
         this.catalogPageUrl = catalogPageUrl;
     }
@@ -89,6 +91,7 @@ public class AddonCatalogModule implements AddonCatalogModuleApi {
         settingsManagement.registerSettingsRule(settingsComponent, new SettingsPageContributionRule(pageContribution));
     }
 
+    @Override
     public void registerAddonManagerPages() {
         TabPagesModuleApi tabPagesModule = App.getModule(TabPagesModuleApi.class);
         TabPagesDefinitionManagement pagesDefinitions = tabPagesModule.getMainTabPagesDefinition(AddonManagerModuleApi.ADDON_MANAGER_TABPAGES_ID, AddonManagerModuleApi.MODULE_ID);

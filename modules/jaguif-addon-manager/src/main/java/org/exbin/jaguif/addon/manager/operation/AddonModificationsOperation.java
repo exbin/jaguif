@@ -176,7 +176,7 @@ public class AddonModificationsOperation implements AddonOperationsProcessing {
     public void installItem(AddonRecord item) {
         if (item instanceof RepositoryAddonRecord) {
             String addonId = item.getId();
-            if (addonUpdateChanges.hasInstallAddon(addonId)) {
+            if (addonUpdateChanges.hasToInstallAddon(addonId)) {
                 throw new IllegalStateException("Addon already queued for installation: " + addonId);
             }
             processAddonLicense((RepositoryAddonRecord) item);
@@ -194,7 +194,7 @@ public class AddonModificationsOperation implements AddonOperationsProcessing {
     public void updateItem(AddonRecord item, AddonRecord previousItem) {
         if (item instanceof RepositoryAddonRecord) {
             String addonId = item.getId();
-            if (addonUpdateChanges.hasInstallAddon(addonId)) {
+            if (addonUpdateChanges.hasToInstallAddon(addonId)) {
                 throw new IllegalStateException("Addon already queued for installation: " + addonId);
             }
             addModification(LocalAddonModificationType.INSTALL_ADDON, addonId);
@@ -219,7 +219,7 @@ public class AddonModificationsOperation implements AddonOperationsProcessing {
     public void removeItem(AddonRecord item) {
         if (item instanceof RepositoryAddonRecord) {
             String addonId = item.getId();
-            if (addonUpdateChanges.hasRemoveAddon(addonId)) {
+            if (addonUpdateChanges.hasToRemoveAddon(addonId)) {
                 throw new IllegalStateException("Addon already queued for removal: " + addonId);
             }
             addModification(LocalAddonModificationType.REMOVE_ADDON, addonId);
@@ -352,44 +352,44 @@ public class AddonModificationsOperation implements AddonOperationsProcessing {
     public void finished() {
         for (Object identifier : getModifications(LocalAddonModificationType.INSTALL_ADDON)) {
             String moduleId = (String) identifier;
-            addonUpdateChanges.removeRemoveAddon(moduleId);
-            addonUpdateChanges.addInstallAddon(moduleId);
+            addonUpdateChanges.removeToRemoveAddon(moduleId);
+            addonUpdateChanges.addToInstallAddon(moduleId);
         }
         for (Object identifier : getModifications(LocalAddonModificationType.DEPENDENCY_ADDON)) {
             String moduleId = (String) identifier;
-            addonUpdateChanges.removeRemoveAddon(moduleId);
-            addonUpdateChanges.addInstallAddon(moduleId);
+            addonUpdateChanges.removeToRemoveAddon(moduleId);
+            addonUpdateChanges.addToInstallAddon(moduleId);
         }
         for (Object identifier : getModifications(LocalAddonModificationType.DOWNLOAD_MODULE)) {
             String moduleFile = (String) identifier;
-            addonUpdateChanges.removeRemoveFile(moduleFile);
-            addonUpdateChanges.addUpdateFile(moduleFile);
+            addonUpdateChanges.removeToRemoveFile(moduleFile);
+            addonUpdateChanges.addToUpdateFile(moduleFile);
         }
         for (Object identifier : getModifications(LocalAddonModificationType.DOWNLOAD_LIBRARY)) {
             String libraryFile = (String) identifier;
-            addonUpdateChanges.removeRemoveFile(libraryFile);
-            addonUpdateChanges.addUpdateFile(libraryFile);
+            addonUpdateChanges.removeToRemoveFile(libraryFile);
+            addonUpdateChanges.addToUpdateFile(libraryFile);
         }
         for (Object identifier : getModifications(LocalAddonModificationType.DOWNLOAD_MAVEN_LIBRARY)) {
             String libraryFile = (String) identifier;
-            addonUpdateChanges.removeRemoveFile(libraryFile);
-            addonUpdateChanges.addUpdateFile(libraryFile);
+            addonUpdateChanges.removeToRemoveFile(libraryFile);
+            addonUpdateChanges.addToUpdateFile(libraryFile);
         }
         for (Object identifier : getModifications(LocalAddonModificationType.REMOVE_ADDON)) {
             String moduleId = (String) identifier;
-            addonUpdateChanges.removeInstallAddon(moduleId);
+            addonUpdateChanges.removeToInstallAddon(moduleId);
             if ("org.exbin.jaguif.addon.manager.AddonManagerModule".equals(moduleId)) {
                 OptionsModuleApi preferencesModule = App.getModule(OptionsModuleApi.class);
                 AddonManagerOptions addonOptions = new AddonManagerOptions(preferencesModule.getAppOptions());
                 addonOptions.setActivatedVersion("0.3.0-SNAPSHOT");
             }
-            addonUpdateChanges.addRemoveAddon(moduleId);
+            addonUpdateChanges.addToRemoveAddon(moduleId);
         }
         for (Object identifier : getModifications(LocalAddonModificationType.REMOVE_LIBRARY)) {
             String file = (String) identifier;
-            addonUpdateChanges.removeUpdateFile(file);
+            addonUpdateChanges.removeToUpdateFile(file);
             // TODO delete file
-            addonUpdateChanges.addRemoveFile(file);
+            addonUpdateChanges.addToRemoveFile(file);
         }
         addonUpdateChanges.writeConfig();
     }

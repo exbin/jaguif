@@ -58,12 +58,12 @@ public class AddonsCatalogPage extends AbstractTabPagesComponent implements Addo
     protected final ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(AddonsCatalogPage.class);
     protected AddonsListComponent listComponent;
     protected final List<ItemChangedListener> itemChangedListeners = new ArrayList<>();
-    protected AddonCatalogService addonCatalogService;
+    protected @Nullable AddonCatalogService addonCatalogService;
 
     protected AddonPageRefreshFilter filter = new AddonPageRefreshFilter();
     protected @Nullable AddonsManagementContext managementContext;
     protected @Nullable UpdateAvailabilityManagement availableModuleUpdates;
-    protected List<RepositoryAddonRecord> addonItems;
+    protected @Nullable List<RepositoryAddonRecord> addonItems;
 
     public AddonsCatalogPage() {
         init();
@@ -216,8 +216,8 @@ public class AddonsCatalogPage extends AbstractTabPagesComponent implements Addo
         @Override
         public TabPagesComponent createComponent() {
             AddonsCatalogPage addonsCatalogPage = new AddonsCatalogPage();
-            AddonCatalogModuleApi catalogModule = new AddonCatalogModule();
-            addonsCatalogPage.setAddonCatalogService(catalogModule.getCatalogService());
+            AddonCatalogModule addonCatalogModule = (AddonCatalogModule) App.getModule(AddonCatalogModuleApi.class);
+            addonsCatalogPage.setAddonCatalogService(addonCatalogModule.getCatalogService());
             return addonsCatalogPage;
         }
 

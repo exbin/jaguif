@@ -106,11 +106,11 @@ public class AddonsState {
     }
 
     public boolean isModuleInstalled(String moduleId) {
-        return addonUpdateChanges.hasInstallAddon(moduleId) && !addonUpdateChanges.hasRemoveAddon(moduleId);
+        return addonUpdateChanges.hasToInstallAddon(moduleId) && !addonUpdateChanges.hasToRemoveAddon(moduleId);
     }
 
     public boolean isModuleRemoved(String moduleId) {
-        return addonUpdateChanges.hasRemoveAddon(moduleId) && !addonUpdateChanges.hasInstallAddon(moduleId);
+        return addonUpdateChanges.hasToRemoveAddon(moduleId) && !addonUpdateChanges.hasToInstallAddon(moduleId);
     }
 
     public void addUpdateAvailabilityListener(UpdateAvailabilityManager.AvailableModulesChangeListener listener) {

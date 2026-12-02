@@ -39,7 +39,7 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 import org.exbin.jaguif.App;
 import org.exbin.jaguif.addon.AddonModuleFileLocation;
-import org.exbin.jaguif.addon.catalog.AddonCatalogModule;
+import org.exbin.jaguif.addon.catalog.api.AddonCatalogModuleApi;
 import org.exbin.jaguif.addon.catalog.api.AddonCatalogService;
 import org.exbin.jaguif.addon.catalog.api.AddonCatalogServiceException;
 import org.exbin.jaguif.addon.manager.api.RepositoryAddonRecord;
@@ -62,7 +62,7 @@ public class DefaultAddonCatalogService implements AddonCatalogService {
     protected final Map<RepositoryAddonRecord, String> iconPaths = new HashMap<>();
 
     public DefaultAddonCatalogService() {
-        AddonCatalogModule addonCatalogModule = App.getModule(AddonCatalogModule.class);
+        AddonCatalogModuleApi addonCatalogModule = App.getModule(AddonCatalogModuleApi.class);
         this.addonServiceUrl = addonCatalogModule.getAddonServiceUrl();
         this.catalogPageUrl = addonCatalogModule.getCatalogPageUrl();
     }

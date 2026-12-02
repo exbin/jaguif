@@ -20,7 +20,7 @@ import org.exbin.jaguif.Module;
 import org.exbin.jaguif.ModuleUtils;
 
 /**
- * Interface of the addon update checking module.
+ * Interface of the addon manager catalog extension module.
  */
 @NullMarked
 public interface AddonCatalogModuleApi extends Module {
@@ -30,9 +30,35 @@ public interface AddonCatalogModuleApi extends Module {
     public static final String SETTINGS_PAGE_ID = "addonsCatalog";
 
     /**
+     * Returns addon service URL.
+     *
+     * @return addon service URL
+     */
+    String getAddonServiceUrl();
+
+    /**
+     * Returns catalog page URL.
+     *
+     * @return catalog page URL
+     */
+    String getCatalogPageUrl();
+
+    /**
+     * Sets catalog page URL.
+     *
+     * @param catalogPageUrl catalog page URL
+     */
+    void setCatalogPageUrl(String catalogPageUrl);
+
+    /**
      * Registers settings pages and components.
      */
     void registerSettings();
+
+    /**
+     * Registers addon manager page.
+     */
+    void registerAddonManagerPages();
 
     /**
      * Returns catalog service.

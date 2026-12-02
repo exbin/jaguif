@@ -37,99 +37,99 @@ import org.exbin.jaguif.addon.update.api.AddonUpdateChangesManagement;
 @NullMarked
 public class LocalAddonUpdateChangesManager implements AddonUpdateChangesManagement {
 
-    protected final List<String> installAddons = new ArrayList<>();
-    protected final List<String> removeAddons = new ArrayList<>();
-    protected final List<String> updateFiles = new ArrayList<>();
-    protected final List<String> removeFiles = new ArrayList<>();
+    protected final List<String> toInstallAddons = new ArrayList<>();
+    protected final List<String> toRemoveAddons = new ArrayList<>();
+    protected final List<String> toUpdateFiles = new ArrayList<>();
+    protected final List<String> toRemoveFiles = new ArrayList<>();
 
     @Override
-    public List<String> getInstallAddons() {
-        return installAddons;
+    public List<String> getToInstallAddons() {
+        return toInstallAddons;
     }
 
     @Override
-    public List<String> getRemoveAddons() {
-        return removeAddons;
+    public List<String> getToRemoveAddons() {
+        return toRemoveAddons;
     }
 
     @Override
-    public List<String> getUpdateFiles() {
-        return updateFiles;
+    public List<String> getToUpdateFiles() {
+        return toUpdateFiles;
     }
 
     @Override
-    public List<String> getRemoveFiles() {
-        return removeFiles;
+    public List<String> getToRemoveFiles() {
+        return toRemoveFiles;
     }
 
     @Override
-    public void addInstallAddon(String addonId) {
-        installAddons.add(addonId);
+    public void addToInstallAddon(String addonId) {
+        toInstallAddons.add(addonId);
     }
 
     @Override
-    public void removeInstallAddon(String addonId) {
-        installAddons.remove(addonId);
+    public void removeToInstallAddon(String addonId) {
+        toInstallAddons.remove(addonId);
     }
 
     @Override
-    public boolean hasInstallAddon(String addonId) {
-        return installAddons.contains(addonId);
+    public boolean hasToInstallAddon(String addonId) {
+        return toInstallAddons.contains(addonId);
     }
 
     @Override
-    public void addRemoveAddon(String addonId) {
-        removeAddons.add(addonId);
+    public void addToRemoveAddon(String addonId) {
+        toRemoveAddons.add(addonId);
     }
 
     @Override
-    public void removeRemoveAddon(String addonId) {
-        removeAddons.remove(addonId);
+    public void removeToRemoveAddon(String addonId) {
+        toRemoveAddons.remove(addonId);
     }
 
     @Override
-    public boolean hasRemoveAddon(String addonId) {
-        return removeAddons.contains(addonId);
+    public boolean hasToRemoveAddon(String addonId) {
+        return toRemoveAddons.contains(addonId);
     }
 
     @Override
-    public void addUpdateFile(String fileName) {
-        updateFiles.add(fileName);
+    public void addToUpdateFile(String fileName) {
+        toUpdateFiles.add(fileName);
     }
 
     @Override
-    public void removeUpdateFile(String fileName) {
-        updateFiles.remove(fileName);
+    public void removeToUpdateFile(String fileName) {
+        toUpdateFiles.remove(fileName);
     }
 
     @Override
-    public boolean hasUpdateFile(String fileName) {
-        return updateFiles.contains(fileName);
+    public boolean hasToUpdateFile(String fileName) {
+        return toUpdateFiles.contains(fileName);
     }
 
     @Override
-    public void addRemoveFile(String fileName) {
-        removeFiles.add(fileName);
+    public void addToRemoveFile(String fileName) {
+        toRemoveFiles.add(fileName);
     }
 
     @Override
-    public void removeRemoveFile(String fileName) {
-        removeFiles.remove(fileName);
+    public void removeToRemoveFile(String fileName) {
+        toRemoveFiles.remove(fileName);
     }
 
     @Override
-    public boolean hasRemoveFile(String fileName) {
-        return removeFiles.contains(fileName);
+    public boolean hasToRemoveFile(String fileName) {
+        return toRemoveFiles.contains(fileName);
     }
 
     @Override
     public void readConfig() {
         File targetDirectory = new File(App.getConfigDirectory(), AddonApplication.ADDONS_UPDATE_DIRECTORY);
         File changesConfigFile = new File(targetDirectory, AddonApplication.ADDONS_CHANGES_FILE);
-        installAddons.clear();
-        removeAddons.clear();
-        updateFiles.clear();
-        removeFiles.clear();
+        toInstallAddons.clear();
+        toRemoveAddons.clear();
+        toUpdateFiles.clear();
+        toRemoveFiles.clear();
         if (changesConfigFile.exists()) {
             String line = null;
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(changesConfigFile)))) {
@@ -140,13 +140,13 @@ public class LocalAddonUpdateChangesManager implements AddonUpdateChangesManagem
                         String prefix = line.substring(0, prefixEnd);
                         String value = line.substring(prefixEnd + 1);
                         if (ChangeType.INSTALL_ADDON.name().equals(prefix)) {
-                            installAddons.add(value);
+                            toInstallAddons.add(value);
                         } else if (ChangeType.REMOVE_ADDON.name().equals(prefix)) {
-                            removeAddons.add(value);
+                            toRemoveAddons.add(value);
                         } else if (ChangeType.UPDATE_FILE.name().equals(prefix)) {
-                            updateFiles.add(value);
+                            toUpdateFiles.add(value);
                         } else if (ChangeType.REMOVE_FILE.name().equals(prefix)) {
-                            removeFiles.add(value);
+                            toRemoveFiles.add(value);
                         }
                     }
                 } while (line != null);
@@ -162,19 +162,19 @@ public class LocalAddonUpdateChangesManager implements AddonUpdateChangesManagem
         File changesConfigFile = new File(targetDirectory, AddonApplication.ADDONS_CHANGES_FILE);
         try (OutputStreamWriter writer = new FileWriter(changesConfigFile)) {
             String prefix = ChangeType.INSTALL_ADDON.name() + ":";
-            for (String line : installAddons) {
+            for (String line : toInstallAddons) {
                 writer.write(prefix + line + "\r\n");
             }
             prefix = ChangeType.REMOVE_ADDON.name() + ":";
-            for (String line : removeAddons) {
+            for (String line : toRemoveAddons) {
                 writer.write(prefix + line + "\r\n");
             }
             prefix = ChangeType.UPDATE_FILE.name() + ":";
-            for (String line : updateFiles) {
+            for (String line : toUpdateFiles) {
                 writer.write(prefix + line + "\r\n");
             }
             prefix = ChangeType.REMOVE_FILE.name() + ":";
-            for (String line : removeFiles) {
+            for (String line : toRemoveFiles) {
                 writer.write(prefix + line + "\r\n");
             }
         } catch (IOException ex) {

@@ -44,7 +44,7 @@ import org.exbin.jaguif.tabpages.api.TabPagesComponent;
 import org.exbin.jaguif.addon.manager.api.UpdateAvailabilityManagement;
 
 /**
- * Addons manager page.
+ * Addons manager packs page.
  */
 @NullMarked
 public class AddonPacksPage extends AbstractTabPagesComponent implements AddonManagerPage {
