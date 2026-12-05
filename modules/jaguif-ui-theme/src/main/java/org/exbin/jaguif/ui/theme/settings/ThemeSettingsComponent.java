@@ -55,12 +55,9 @@ public class ThemeSettingsComponent implements SettingsComponentProvider {
 
     public static final String COMPONENT_ID = "theme";
 
-    protected @Nullable Map<String, SettingsComponent> themeOptionsComponents;
-
     protected boolean valuesInitialized = false;
     protected @Nullable List<String> themes;
     protected @Nullable List<String> themeNames;
-    protected @Nullable Map<String, ConfigurableLafProvider> themeOptions;
     protected @Nullable List<String> iconSets;
     protected @Nullable List<String> iconSetNames;
     protected @Nullable List<String> renderingMethodKeys;
@@ -73,8 +70,6 @@ public class ThemeSettingsComponent implements SettingsComponentProvider {
     protected @Nullable List<String> guiMacOsAppearanceNames;
 
     public void initValues() {
-        themeOptionsComponents = new HashMap<>();
-
         UiThemeModule themeModule = (UiThemeModule) App.getModule(UiThemeModuleApi.class);
         ResourceBundle resourceBundle = themeModule.getResourceBundle();
 
@@ -98,13 +93,6 @@ public class ThemeSettingsComponent implements SettingsComponentProvider {
             if (!themes.contains(lookAndFeelInfo.getClassName())) {
                 themes.add(lookAndFeelInfo.getClassName());
                 themeNames.add(lookAndFeelInfo.getName());
-            }
-        }
-        themeOptions = new HashMap<>();
-        List<LafProvider> lafProviders = App.getModule(UiThemeModuleApi.class).getLafProviders();
-        for (LafProvider lafProvider : lafProviders) {
-            if (lafProvider instanceof ConfigurableLafProvider) {
-                themeOptions.put(lafProvider.getLafId(), (ConfigurableLafProvider) lafProvider);
             }
         }
 
@@ -182,8 +170,16 @@ public class ThemeSettingsComponent implements SettingsComponentProvider {
             initValues();
         }
 
+        Map<String, ConfigurableLafProvider> configLafProviders = new HashMap<>();
+        List<LafProvider> lafProviders = App.getModule(UiThemeModuleApi.class).getLafProviders();
+        for (LafProvider lafProvider : lafProviders) {
+            if (lafProvider instanceof ConfigurableLafProvider) {
+                configLafProviders.put(lafProvider.getLafId(), (ConfigurableLafProvider) lafProvider);
+            }
+        }
+
         ThemeSettingsPanel themeOptionsPanel = new ThemeSettingsPanel();
-        themeOptionsPanel.setThemes(themes, themeNames, themeOptions);
+        themeOptionsPanel.setThemes(themes, themeNames, configLafProviders);
         themeOptionsPanel.setIconSets(iconSets, iconSetNames);
         themeOptionsPanel.setRenderingModes(renderingMethodKeys, renderingMethodNames);
         themeOptionsPanel.setFontAntialiasings(fontAntialiasingKeys, fontAntialiasingNames);
@@ -192,6 +188,9 @@ public class ThemeSettingsComponent implements SettingsComponentProvider {
             themeOptionsPanel.setMacOsAppearances(guiMacOsAppearanceKeys, guiMacOsAppearanceNames);
         }
         themeOptionsPanel.setController(new ThemeSettingsPanel.Controller() {
+
+            Map<String, SettingsComponent> themeOptionsComponents = new HashMap<>();
+
             @Override
             public void configureTheme(ConfigurableLafProvider lafProvider, SettingsOptionsProvider settingsOptionsProvider) {
                 SettingsComponent settingsComponent = themeOptionsComponents.get(lafProvider.getLafId());

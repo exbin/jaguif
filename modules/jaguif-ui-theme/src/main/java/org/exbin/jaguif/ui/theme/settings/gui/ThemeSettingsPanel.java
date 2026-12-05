@@ -35,6 +35,7 @@ import org.exbin.jaguif.utils.DesktopUtils;
 import org.exbin.jaguif.options.settings.api.SettingsComponent;
 import org.exbin.jaguif.options.settings.api.SettingsModifiedListener;
 import org.exbin.jaguif.options.settings.api.SettingsOptionsProvider;
+import org.exbin.jaguif.ui.theme.api.LafProvider;
 
 /**
  * UI theme settings panel.
@@ -47,7 +48,7 @@ public class ThemeSettingsPanel extends javax.swing.JPanel implements SettingsCo
     protected @Nullable SettingsModifiedListener settingsModifiedListener;
     protected @Nullable Controller controller;
     protected @Nullable SettingsOptionsProvider settingsOptionsProvider;
-    protected @Nullable Map<String, ConfigurableLafProvider> themeOptions = null;
+    protected @Nullable Map<String, ConfigurableLafProvider> configurableThemes = null;
 
     public ThemeSettingsPanel() {
         init();
@@ -110,8 +111,8 @@ public class ThemeSettingsPanel extends javax.swing.JPanel implements SettingsCo
         }
     }
 
-    public void setThemes(List<String> themeKeys, List<String> themeNames, Map<String, ConfigurableLafProvider> themeOptions) {
-        this.themeOptions = themeOptions;
+    public void setThemes(List<String> themeKeys, List<String> themeNames, Map<String, ConfigurableLafProvider> configurableThemes) {
+        this.configurableThemes = configurableThemes;
         DefaultComboBoxModel<String> themeComboBoxModel = new DefaultComboBoxModel<>();
         themeKeys.forEach((themeKey) -> {
             themeComboBoxModel.addElement(themeKey);
@@ -439,7 +440,7 @@ public class ThemeSettingsPanel extends javax.swing.JPanel implements SettingsCo
 
     private void visualThemeComboBoxjComboBoxItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_visualThemeComboBoxjComboBoxItemStateChanged
         String selectedTheme = (String) visualThemeComboBox.getSelectedItem();
-        ConfigurableLafProvider lafProvider = themeOptions.get(selectedTheme);
+        ConfigurableLafProvider lafProvider = configurableThemes.get(selectedTheme);
         visualThemeOptionsButton.setEnabled(lafProvider != null);
         notifyModified();
     }//GEN-LAST:event_visualThemeComboBoxjComboBoxItemStateChanged
@@ -471,8 +472,8 @@ public class ThemeSettingsPanel extends javax.swing.JPanel implements SettingsCo
     private void visualThemeOptionsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_visualThemeOptionsButtonActionPerformed
         if (controller != null) {
             String selectedTheme = (String) visualThemeComboBox.getSelectedItem();
-            ConfigurableLafProvider lafProvider = themeOptions.get(selectedTheme);
-            controller.configureTheme(lafProvider, settingsOptionsProvider);
+            LafProvider lafProvider = configurableThemes.get(selectedTheme);
+            controller.configureTheme((ConfigurableLafProvider) lafProvider, settingsOptionsProvider);
         }
     }//GEN-LAST:event_visualThemeOptionsButtonActionPerformed
 
