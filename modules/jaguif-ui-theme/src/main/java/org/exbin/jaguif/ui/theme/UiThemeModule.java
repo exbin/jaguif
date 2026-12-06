@@ -23,6 +23,10 @@ import java.util.logging.Logger;
 import org.jspecify.annotations.NullMarked;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
+import javax.swing.plaf.metal.DefaultMetalTheme;
+import javax.swing.plaf.metal.MetalLookAndFeel;
+import javax.swing.plaf.metal.MetalTheme;
+import javax.swing.plaf.metal.OceanTheme;
 import org.exbin.jaguif.App;
 import org.exbin.jaguif.frame.api.FrameModuleApi;
 import org.exbin.jaguif.language.api.LanguageModuleApi;
@@ -38,6 +42,7 @@ import org.exbin.jaguif.options.settings.api.ApplySettingsContribution;
 import org.exbin.jaguif.options.settings.api.OptionsSettingsManagement;
 import org.exbin.jaguif.options.settings.api.SettingsComponentContribution;
 import org.exbin.jaguif.options.settings.api.SettingsPageContributionRule;
+import org.exbin.jaguif.ui.theme.settings.MetalLafOptions;
 import org.exbin.jaguif.ui.theme.settings.ThemeSettingsApplier;
 import org.jspecify.annotations.Nullable;
 
@@ -49,7 +54,8 @@ public class UiThemeModule implements UiThemeModuleApi {
 
     public static final String SETTINGS_PAGE_ID = "theme";
 
-    private @Nullable ResourceBundle resourceBundle;
+    private @Nullable
+    ResourceBundle resourceBundle;
     private final List<LafProvider> lafProviders = new ArrayList<>();
 
     public UiThemeModule() {
@@ -77,8 +83,8 @@ public class UiThemeModule implements UiThemeModuleApi {
     public void registerThemeInit() {
         UiModuleApi uiModule = App.getModule(UiModuleApi.class);
         uiModule.addPreInitAction(() -> {
-            OptionsModuleApi preferencesModule = App.getModule(OptionsModuleApi.class);
-            ThemeOptions themeOptions = new ThemeOptions(preferencesModule.getAppOptions());
+            OptionsModuleApi optionsModule = App.getModule(OptionsModuleApi.class);
+            ThemeOptions themeOptions = new ThemeOptions(optionsModule.getAppOptions());
 
             LanguageModuleApi languageModule = App.getModule(LanguageModuleApi.class);
             String iconSet = themeOptions.getIconSet();
@@ -154,6 +160,47 @@ public class UiThemeModule implements UiThemeModuleApi {
     }
 
     public void switchToLookAndFeel(String laf) {
+        if (ThemeSettingsComponent.METAL_LAF_ID.equals(laf)) {
+            OptionsModuleApi optionsModule = App.getModule(OptionsModuleApi.class);
+            MetalLafOptions metalLafOptions = new MetalLafOptions(optionsModule.getAppOptions());
+            String metalTheme = metalLafOptions.getMetalTheme();
+            if (!metalTheme.isEmpty()) {
+                try {
+                    MetalLafTheme metalLafTheme = MetalLafTheme.valueOf(metalTheme);
+                    MetalTheme theme;
+                    switch (metalLafTheme) {
+                        case DEFAULT:
+                            theme = null;
+                            break;
+                        case DARK:
+                            theme = new DarkMetalTheme();
+                            break;
+                        case OCEAN:
+                            theme = new OceanTheme();
+                            break;
+                        case STEEL:
+                            theme = new DefaultMetalTheme();
+                            break;
+                        // case HIGH_CONTRAST:
+                        //    theme = new HighContrastMetalTheme();
+                        default:
+                            throw new AssertionError();
+                    }
+                    // Optional: disable bold fonts on Metal controls
+                    // TODO UIManager.put("swing.boldMetal", Boolean.FALSE);
+                    if (theme != null) {
+                        MetalLookAndFeel.setCurrentTheme(theme);
+                    }
+                    UIManager.setLookAndFeel(new MetalLookAndFeel());
+                } catch (UnsupportedLookAndFeelException ex) {
+                    Logger.getLogger(DarkMetalTheme.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+            // TODO DarkMetalTheme.install();
+
+            return;
+        }
+
         for (LafProvider provider : lafProviders) {
             if (laf.equals(provider.getLafId())) {
                 provider.applyLaf();
@@ -195,6 +242,7 @@ public class UiThemeModule implements UiThemeModuleApi {
         OptionsSettingsManagement settingsManagement = settingsModule.getMainSettingsManager();
 
         settingsManagement.registerSettingsOptions(ThemeOptions.class, (optionsStorage) -> new ThemeOptions(optionsStorage));
+        settingsManagement.registerSettingsOptions(MetalLafOptions.class, (optionsStorage) -> new MetalLafOptions(optionsStorage));
 
         settingsManagement.registerApplySetting(ThemeOptions.class, new ApplySettingsContribution(ThemeSettingsApplier.APPLIER_ID, new ThemeSettingsApplier()));
         settingsManagement.registerApplyContextSetting(Object.class, new ApplySettingsContribution(ThemeSettingsApplier.APPLIER_ID, new ThemeSettingsApplier()));

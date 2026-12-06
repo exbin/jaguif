@@ -45,6 +45,7 @@ import org.exbin.jaguif.options.settings.api.SettingsComponent;
 import org.exbin.jaguif.options.settings.api.SettingsComponentProvider;
 import org.exbin.jaguif.options.settings.api.SettingsOptionsProvider;
 import org.exbin.jaguif.ui.theme.UiThemeModule;
+import org.exbin.jaguif.ui.theme.settings.gui.MetalLafOptionsPanel;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -54,6 +55,8 @@ import org.jspecify.annotations.Nullable;
 public class ThemeSettingsComponent implements SettingsComponentProvider {
 
     public static final String COMPONENT_ID = "theme";
+    public static final String METAL_LAF_ID = "javax.swing.plaf.metal.MetalLookAndFeel";
+    public static final String MOTIF_LAF_ID = "com.sun.java.swing.plaf.motif.MotifLookAndFeel";
 
     protected boolean valuesInitialized = false;
     protected @Nullable List<String> themes;
@@ -75,12 +78,12 @@ public class ThemeSettingsComponent implements SettingsComponentProvider {
 
         themes = new ArrayList<>();
         themes.add("");
-        boolean extraCrossPlatformLAF = !"javax.swing.plaf.metal.MetalLookAndFeel".equals(UIManager.getCrossPlatformLookAndFeelClassName());
+        boolean extraCrossPlatformLAF = !METAL_LAF_ID.equals(UIManager.getCrossPlatformLookAndFeelClassName());
         if (extraCrossPlatformLAF) {
             themes.add(UIManager.getCrossPlatformLookAndFeelClassName());
         }
-        themes.add("javax.swing.plaf.metal.MetalLookAndFeel");
-        themes.add("com.sun.java.swing.plaf.motif.MotifLookAndFeel");
+        themes.add(METAL_LAF_ID);
+        themes.add(MOTIF_LAF_ID);
         themeNames = new ArrayList<>();
         themeNames.add(resourceBundle.getString("theme.defaultTheme"));
         if (extraCrossPlatformLAF) {
@@ -172,6 +175,32 @@ public class ThemeSettingsComponent implements SettingsComponentProvider {
 
         Map<String, ConfigurableLafProvider> configLafProviders = new HashMap<>();
         List<LafProvider> lafProviders = App.getModule(UiThemeModuleApi.class).getLafProviders();
+        configLafProviders.put(METAL_LAF_ID, new ConfigurableLafProvider() {
+            @Override
+            public SettingsComponentProvider getSettingsComponentProvider() {
+                return () -> new MetalLafOptionsPanel();
+            }
+
+            @Override
+            public String getLafId() {
+                return METAL_LAF_ID;
+            }
+
+            @Override
+            public String getLafName() {
+                return "Metal";
+            }
+
+            @Override
+            public void installLaf() {
+                // Empty
+            }
+
+            @Override
+            public void applyLaf() {
+                // Empty
+            }
+        });
         for (LafProvider lafProvider : lafProviders) {
             if (lafProvider instanceof ConfigurableLafProvider) {
                 configLafProviders.put(lafProvider.getLafId(), (ConfigurableLafProvider) lafProvider);
