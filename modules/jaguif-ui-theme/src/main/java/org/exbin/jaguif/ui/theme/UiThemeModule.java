@@ -15,6 +15,7 @@
  */
 package org.exbin.jaguif.ui.theme;
 
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -43,6 +44,7 @@ import org.exbin.jaguif.options.settings.api.OptionsSettingsManagement;
 import org.exbin.jaguif.options.settings.api.SettingsComponentContribution;
 import org.exbin.jaguif.options.settings.api.SettingsPageContributionRule;
 import org.exbin.jaguif.ui.theme.settings.MetalLafOptions;
+import org.exbin.jaguif.ui.theme.settings.NimbusLafOptions;
 import org.exbin.jaguif.ui.theme.settings.ThemeSettingsApplier;
 import org.jspecify.annotations.Nullable;
 
@@ -163,11 +165,26 @@ public class UiThemeModule implements UiThemeModuleApi {
         if (ThemeSettingsComponent.METAL_LAF_ID.equals(laf)) {
             OptionsModuleApi optionsModule = App.getModule(OptionsModuleApi.class);
             MetalLafOptions metalLafOptions = new MetalLafOptions(optionsModule.getAppOptions());
+            String fontMode = metalLafOptions.getFontMode();
+            if (!fontMode.isEmpty()) {
+                MetalLafBoltFont boldFont = MetalLafBoltFont.valueOf(fontMode);
+                switch (boldFont) {
+                    case PLAIN:
+                        UIManager.put("swing.boldMetal", Boolean.FALSE);
+                        break;
+                    case BOLD:
+                        UIManager.put("swing.boldMetal", Boolean.TRUE);
+                        break;
+                    default:
+                        throw new AssertionError();
+                }
+            }
+
             String metalTheme = metalLafOptions.getMetalTheme();
             if (!metalTheme.isEmpty()) {
+                MetalTheme theme;
                 try {
                     MetalLafTheme metalLafTheme = MetalLafTheme.valueOf(metalTheme);
-                    MetalTheme theme;
                     switch (metalLafTheme) {
                         case DEFAULT:
                             theme = null;
@@ -181,13 +198,10 @@ public class UiThemeModule implements UiThemeModuleApi {
                         case STEEL:
                             theme = new DefaultMetalTheme();
                             break;
-                        // case HIGH_CONTRAST:
-                        //    theme = new HighContrastMetalTheme();
                         default:
                             throw new AssertionError();
                     }
-                    // Optional: disable bold fonts on Metal controls
-                    // TODO UIManager.put("swing.boldMetal", Boolean.FALSE);
+
                     if (theme != null) {
                         MetalLookAndFeel.setCurrentTheme(theme);
                     }
@@ -196,9 +210,67 @@ public class UiThemeModule implements UiThemeModuleApi {
                     Logger.getLogger(DarkMetalTheme.class.getName()).log(Level.SEVERE, null, ex);
                 }
             }
-            // TODO DarkMetalTheme.install();
 
             return;
+        } else if (ThemeSettingsComponent.NIMBUS_LAF_ID.equals(laf)) {
+            OptionsModuleApi optionsModule = App.getModule(OptionsModuleApi.class);
+            NimbusLafOptions nimbusLafOptions = new NimbusLafOptions(optionsModule.getAppOptions());
+            String nimbusTheme = nimbusLafOptions.getNimbusTheme();
+            if (NimbusLafTheme.GRAY.name().equals(nimbusTheme)) {
+                Color caretForeground = new Color(230, 230, 230);
+                Color selectionBackground = new Color(104, 93, 156);
+                Color selectedText = new Color(255, 255, 255);
+
+                UIManager.put("control", new Color(128, 128, 128));
+                UIManager.put("info", new Color(128, 128, 128));
+                UIManager.put("nimbusBase", new Color(18, 30, 49));
+                UIManager.put("nimbusAlertYellow", new Color(248, 187, 0));
+                UIManager.put("nimbusDisabledText", new Color(196, 196, 196));
+                UIManager.put("nimbusFocus", new Color(115, 164, 209));
+                UIManager.put("nimbusGreen", new Color(176, 179, 50));
+                UIManager.put("nimbusInfoBlue", new Color(66, 139, 221));
+                UIManager.put("nimbusLightBackground", new Color(18, 30, 49));
+                UIManager.put("nimbusOrange", new Color(191, 98, 4));
+                UIManager.put("nimbusRed", new Color(169, 46, 34));
+                UIManager.put("nimbusSelectedText", selectedText);
+                UIManager.put("nimbusSelectionBackground", selectionBackground);
+                UIManager.put("text", new Color(230, 230, 230));
+                UIManager.put("PropSheet.setBackground", new Color(112, 112, 112));
+                UIManager.put("PropSheet.selectedSetBackground", new Color(100, 100, 100));
+                UIManager.put("TextField.selectionForeground", selectedText);
+                UIManager.put("TextField.selectionBackground", selectionBackground);
+                UIManager.put("TextField.caretForeground", caretForeground);
+                UIManager.put("selection.highlight", new Color(202, 152, 0));
+                UIManager.put("textArea.background", new Color(128, 128, 128));
+                UIManager.put("List[Selected].textForeground", UIManager.getColor("nimbusSelectedText"));
+            } else if (NimbusLafTheme.DARK.name().equals(nimbusTheme)) {
+                Color caretForeground = new Color(230, 230, 230);
+                Color selectionBackground = new Color(58, 96, 142);
+                Color selectedText = new Color(255, 255, 255);
+
+                UIManager.put("control", new Color(45, 48, 53));
+                UIManager.put("info", new Color(45, 48, 53));
+                UIManager.put("nimbusBase", new Color(30, 32, 36));
+                UIManager.put("nimbusAlertYellow", new Color(248, 187, 0));
+                UIManager.put("nimbusDisabledText", new Color(128, 128, 128));
+                UIManager.put("nimbusFocus", new Color(115, 164, 209));
+                UIManager.put("nimbusGreen", new Color(176, 179, 50));
+                UIManager.put("nimbusInfoBlue", new Color(66, 139, 221));
+                UIManager.put("nimbusLightBackground", new Color(36, 39, 44));
+                UIManager.put("nimbusOrange", new Color(191, 98, 4));
+                UIManager.put("nimbusRed", new Color(169, 46, 34));
+                UIManager.put("nimbusSelectedText", selectedText);
+                UIManager.put("nimbusSelectionBackground", selectionBackground);
+                UIManager.put("text", new Color(220, 223, 228));
+                UIManager.put("PropSheet.setBackground", new Color(112, 112, 112));
+                UIManager.put("PropSheet.selectedSetBackground", new Color(100, 100, 100));
+                UIManager.put("TextField.selectionForeground", selectedText);
+                UIManager.put("TextField.selectionBackground", selectionBackground);
+                UIManager.put("TextField.caretForeground", caretForeground);
+                UIManager.put("selection.highlight", new Color(202, 152, 0));
+                UIManager.put("textArea.background", new Color(128, 128, 128));
+                UIManager.put("List[Selected].textForeground", UIManager.getColor("nimbusSelectedText"));
+            }
         }
 
         for (LafProvider provider : lafProviders) {
@@ -243,6 +315,7 @@ public class UiThemeModule implements UiThemeModuleApi {
 
         settingsManagement.registerSettingsOptions(ThemeOptions.class, (optionsStorage) -> new ThemeOptions(optionsStorage));
         settingsManagement.registerSettingsOptions(MetalLafOptions.class, (optionsStorage) -> new MetalLafOptions(optionsStorage));
+        settingsManagement.registerSettingsOptions(NimbusLafOptions.class, (optionsStorage) -> new NimbusLafOptions(optionsStorage));
 
         settingsManagement.registerApplySetting(ThemeOptions.class, new ApplySettingsContribution(ThemeSettingsApplier.APPLIER_ID, new ThemeSettingsApplier()));
         settingsManagement.registerApplyContextSetting(Object.class, new ApplySettingsContribution(ThemeSettingsApplier.APPLIER_ID, new ThemeSettingsApplier()));

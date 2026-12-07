@@ -32,11 +32,7 @@ public enum MetalLafTheme {
      */
     STEEL,
     /**
-     * Dark theme.
+     * Dark theme (additional custom theme).
      */
-    DARK,
-    /**
-     * High contrast theme.
-     */
-    HIGH_CONTRAST;
+    DARK;
 }

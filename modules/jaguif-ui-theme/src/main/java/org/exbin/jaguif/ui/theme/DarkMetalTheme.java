@@ -16,16 +16,10 @@
 package org.exbin.jaguif.ui.theme;
 
 import java.awt.Color;
-import java.awt.Font;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.UIDefaults;
 import javax.swing.UIManager;
-import javax.swing.UnsupportedLookAndFeelException;
 import javax.swing.plaf.ColorUIResource;
-import javax.swing.plaf.FontUIResource;
 import javax.swing.plaf.metal.DefaultMetalTheme;
-import javax.swing.plaf.metal.MetalLookAndFeel;
 import org.jspecify.annotations.NullMarked;
 
 /**
@@ -34,16 +28,14 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public class DarkMetalTheme extends DefaultMetalTheme {
 
-    private static final FontUIResource DEFAULT_FONT = new FontUIResource("Dialog", Font.PLAIN, 11); //NOI18N
-
-    private final ColorUIResource primary1 = new ColorUIResource(121, 121, 125);
-    private final ColorUIResource primary2 = new ColorUIResource(71, 71, 75);
-    private final ColorUIResource primary3 = new ColorUIResource(99, 99, 99);
-    private final ColorUIResource secondary1 = new ColorUIResource(113, 113, 113);
-    private final ColorUIResource secondary2 = new ColorUIResource(91, 91, 95);
-    private final ColorUIResource secondary3 = new ColorUIResource(51, 51, 55);
-    private final ColorUIResource black = new ColorUIResource(222, 222, 222);
-    private final ColorUIResource white = new ColorUIResource(18, 30, 49);
+    protected final ColorUIResource primary1 = new ColorUIResource(121, 121, 125);
+    protected final ColorUIResource primary2 = new ColorUIResource(71, 71, 75);
+    protected final ColorUIResource primary3 = new ColorUIResource(99, 99, 99);
+    protected final ColorUIResource secondary1 = new ColorUIResource(113, 113, 113);
+    protected final ColorUIResource secondary2 = new ColorUIResource(91, 91, 95);
+    protected final ColorUIResource secondary3 = new ColorUIResource(51, 51, 55);
+    protected final ColorUIResource black = new ColorUIResource(222, 222, 222);
+    protected final ColorUIResource white = new ColorUIResource(18, 30, 49);
 
     @Override
     public String getName() {
@@ -99,46 +91,5 @@ public class DarkMetalTheme extends DefaultMetalTheme {
     @Override
     protected ColorUIResource getBlack() {
         return black;
-    }
-
-    @Override
-    public FontUIResource getControlTextFont() {
-        return DEFAULT_FONT;
-    }
-
-    @Override
-    public FontUIResource getSystemTextFont() {
-        return DEFAULT_FONT;
-    }
-
-    @Override
-    public FontUIResource getUserTextFont() {
-        return DEFAULT_FONT;
-    }
-
-    @Override
-    public FontUIResource getMenuTextFont() {
-        return DEFAULT_FONT;
-    }
-
-    @Override
-    public FontUIResource getWindowTitleFont() {
-        return DEFAULT_FONT;
-    }
-
-    @Override
-    public FontUIResource getSubTextFont() {
-        return DEFAULT_FONT;
-    }
-
-    public static void install() {
-        try {
-            // Optional: disable bold fonts on Metal controls
-            UIManager.put("swing.boldMetal", Boolean.FALSE);
-            MetalLookAndFeel.setCurrentTheme(new DarkMetalTheme());
-            UIManager.setLookAndFeel(new MetalLookAndFeel());
-        } catch (UnsupportedLookAndFeelException ex) {
-            Logger.getLogger(DarkMetalTheme.class.getName()).log(Level.SEVERE, null, ex);
-        }
     }
 }

@@ -22,6 +22,7 @@ import org.exbin.jaguif.language.api.LanguageModuleApi;
 import org.exbin.jaguif.options.settings.api.SettingsComponent;
 import org.exbin.jaguif.options.settings.api.SettingsModifiedListener;
 import org.exbin.jaguif.options.settings.api.SettingsOptionsProvider;
+import org.exbin.jaguif.ui.theme.MetalLafBoltFont;
 import org.exbin.jaguif.ui.theme.MetalLafTheme;
 import org.exbin.jaguif.ui.theme.settings.MetalLafOptions;
 
@@ -45,7 +46,6 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
         themeVariantComboBox.addItem("Ocean");
         themeVariantComboBox.addItem("Steel");
         themeVariantComboBox.addItem("Dark");
-        themeVariantComboBox.addItem("High Contrast");
         boldFontModeComboBox.addItem("Default");
         boldFontModeComboBox.addItem("Plain");
         boldFontModeComboBox.addItem("Bold");
@@ -65,12 +65,19 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
         } else {
             themeVariantComboBox.setSelectedIndex(0);
         }
+        String fontMode = options.getFontMode();
+        if (!fontMode.isEmpty()) {
+            boldFontModeComboBox.setSelectedIndex(MetalLafBoltFont.valueOf(fontMode).ordinal());
+        } else {
+            boldFontModeComboBox.setSelectedIndex(0);
+        }
     }
 
     @Override
     public void saveToOptions(SettingsOptionsProvider settingsOptionsProvider) {
         MetalLafOptions options = settingsOptionsProvider.getSettingsOptions(MetalLafOptions.class);
         options.setMetalTheme(MetalLafTheme.values()[themeVariantComboBox.getSelectedIndex()].name());
+        options.setFontMode(MetalLafBoltFont.values()[boldFontModeComboBox.getSelectedIndex()].name());
     }
 
     /**
@@ -116,7 +123,7 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(themeVariantLabel)
                             .addComponent(boldFontModeLabel))
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                        .addGap(0, 196, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -130,7 +137,7 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
                 .addComponent(boldFontModeLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(boldFontModeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(110, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 

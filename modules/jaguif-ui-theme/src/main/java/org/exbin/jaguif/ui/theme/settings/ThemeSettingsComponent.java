@@ -46,6 +46,7 @@ import org.exbin.jaguif.options.settings.api.SettingsComponentProvider;
 import org.exbin.jaguif.options.settings.api.SettingsOptionsProvider;
 import org.exbin.jaguif.ui.theme.UiThemeModule;
 import org.exbin.jaguif.ui.theme.settings.gui.MetalLafOptionsPanel;
+import org.exbin.jaguif.ui.theme.settings.gui.NimbusLafOptionsPanel;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -57,6 +58,7 @@ public class ThemeSettingsComponent implements SettingsComponentProvider {
     public static final String COMPONENT_ID = "theme";
     public static final String METAL_LAF_ID = "javax.swing.plaf.metal.MetalLookAndFeel";
     public static final String MOTIF_LAF_ID = "com.sun.java.swing.plaf.motif.MotifLookAndFeel";
+    public static final String NIMBUS_LAF_ID = "javax.swing.plaf.nimbus.NimbusLookAndFeel";
 
     protected boolean valuesInitialized = false;
     protected @Nullable List<String> themes;
@@ -201,6 +203,33 @@ public class ThemeSettingsComponent implements SettingsComponentProvider {
                 // Empty
             }
         });
+        configLafProviders.put(NIMBUS_LAF_ID, new ConfigurableLafProvider() {
+            @Override
+            public SettingsComponentProvider getSettingsComponentProvider() {
+                return () -> new NimbusLafOptionsPanel();
+            }
+
+            @Override
+            public String getLafId() {
+                return NIMBUS_LAF_ID;
+            }
+
+            @Override
+            public String getLafName() {
+                return "Nimbus";
+            }
+
+            @Override
+            public void installLaf() {
+                // Empty
+            }
+
+            @Override
+            public void applyLaf() {
+                // Empty
+            }
+        });
+
         for (LafProvider lafProvider : lafProviders) {
             if (lafProvider instanceof ConfigurableLafProvider) {
                 configLafProviders.put(lafProvider.getLafId(), (ConfigurableLafProvider) lafProvider);
