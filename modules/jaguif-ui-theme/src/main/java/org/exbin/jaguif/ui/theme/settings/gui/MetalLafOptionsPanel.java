@@ -25,6 +25,7 @@ import org.exbin.jaguif.options.settings.api.SettingsOptionsProvider;
 import org.exbin.jaguif.ui.theme.MetalLafBoltFont;
 import org.exbin.jaguif.ui.theme.MetalLafTheme;
 import org.exbin.jaguif.ui.theme.settings.MetalLafOptions;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Metal LaF options panel.
@@ -34,7 +35,7 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
 
     protected final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(MetalLafOptionsPanel.class);
 
-    protected SettingsModifiedListener settingsModifiedListener;
+    protected @Nullable SettingsModifiedListener settingsModifiedListener;
 
     public MetalLafOptionsPanel() {
         init();
@@ -123,7 +124,7 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(themeVariantLabel)
                             .addComponent(boldFontModeLabel))
-                        .addGap(0, 196, Short.MAX_VALUE)))
+                        .addGap(0, 207, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -146,7 +147,7 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
     }//GEN-LAST:event_themeVariantComboBoxItemStateChanged
 
     private void boldFontModeComboBoxItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_boldFontModeComboBoxItemStateChanged
-        // TODO add your handling code here:
+        notifyModified();
     }//GEN-LAST:event_boldFontModeComboBoxItemStateChanged
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

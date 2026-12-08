@@ -24,6 +24,7 @@ import org.exbin.jaguif.options.settings.api.SettingsModifiedListener;
 import org.exbin.jaguif.options.settings.api.SettingsOptionsProvider;
 import org.exbin.jaguif.ui.theme.NimbusLafTheme;
 import org.exbin.jaguif.ui.theme.settings.NimbusLafOptions;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Nimbus LaF options panel.
@@ -33,7 +34,7 @@ public class NimbusLafOptionsPanel extends javax.swing.JPanel implements Setting
 
     protected final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(NimbusLafOptionsPanel.class);
 
-    protected SettingsModifiedListener settingsModifiedListener;
+    protected @Nullable SettingsModifiedListener settingsModifiedListener;
 
     public NimbusLafOptionsPanel() {
         init();
