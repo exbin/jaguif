@@ -21,6 +21,7 @@ import org.jspecify.annotations.NullMarked;
  * Addon category.
  */
 @NullMarked
+// @Immutable
 public class AddonCategory {
 
     private final String id;

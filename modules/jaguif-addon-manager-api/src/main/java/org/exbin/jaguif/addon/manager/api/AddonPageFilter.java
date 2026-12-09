@@ -15,9 +15,18 @@
  */
 package org.exbin.jaguif.addon.manager.api;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Addon manager page filter.
  */
+@NullMarked
 public interface AddonPageFilter {
 
+    /**
+     * Creates copy of this page filter.
+     *
+     * @return addon page filter
+     */
+    AddonPageFilter createCopy();
 }

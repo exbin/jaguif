@@ -37,7 +37,7 @@ import org.exbin.jaguif.addon.manager.gui.AddonsCartPanel;
 import org.exbin.jaguif.addon.manager.gui.AddonsManagerPanel;
 import org.exbin.jaguif.addon.manager.api.AddonManagerPage;
 import org.exbin.jaguif.addon.manager.api.AddonPageFilter;
-import org.exbin.jaguif.addon.manager.api.AddonPageRefreshFilter;
+import org.exbin.jaguif.addon.manager.api.AddonPageContentFilter;
 import org.exbin.jaguif.addon.manager.api.AddonRecord;
 import org.exbin.jaguif.addon.manager.api.AddonsManagementCartController;
 import org.exbin.jaguif.addon.manager.api.AddonsManagementContext;
@@ -119,7 +119,7 @@ public class AddonManager implements AddonsManagementCartController, AddonsManag
 
     public void notifyChanged() {
         AddonManagerPage managerTab = managerPanel.getActiveTab();
-        managerTab.refreshContent();
+        managerTab.pageShown();
         managerPanel.setCartItemsCount(cartOperations.size());
     }
 
@@ -163,7 +163,7 @@ public class AddonManager implements AddonsManagementCartController, AddonsManag
                 AddonManagerPage activePage = managerPanel.getActiveTab();
                 AddonManagerModule managerModule = (AddonManagerModule) App.getModule(AddonManagerModuleApi.class);
                 CategoryFilter categoryFilter = managerModule.createCategoryFilter();
-                AddonPageRefreshFilter pageFilter = activePage.getFilter();
+                AddonPageContentFilter pageFilter = activePage.getFilter();
                 for (AddonPageFilter filter : pageFilter.getFilters()) {
                     if ((filter instanceof CategoryFilter) && !((CategoryFilter) filter).isEmpty()) {
                         categoryFilter.setMode(((CategoryFilter) filter).getMode());
@@ -213,7 +213,7 @@ public class AddonManager implements AddonsManagementCartController, AddonsManag
                         managerPanel.setFilter(builder.toString());
                         pageFilter.setFilters(pageFilters);
                         activePage.setFilter(pageFilter);
-                        activePage.refreshContent();
+                        activePage.pageShown();
                     }
 
                     dialog.close();
@@ -226,10 +226,10 @@ public class AddonManager implements AddonsManagementCartController, AddonsManag
             public void performSearch(String search) {
                 List<AddonManagerPage> managerPages = managerPanel.getManagerTabs();
                 for (AddonManagerPage managerPage : managerPages) {
-                    AddonPageRefreshFilter filter = managerPage.getFilter();
+                    AddonPageContentFilter filter = managerPage.getFilter();
                     filter.setSearchCondition(search);
                     managerPage.setFilter(filter);
-                    managerPage.refreshContent();
+                    managerPage.pageShown();
                 }
             }
         });
@@ -295,7 +295,7 @@ public class AddonManager implements AddonsManagementCartController, AddonsManag
         // TODO Replace with on switch update
         List<AddonManagerPage> managerPages = managerPanel.getManagerTabs();
         for (AddonManagerPage managerPage : managerPages) {
-            managerPage.refreshContent();
+            managerPage.pageShown();
         }
     }
 

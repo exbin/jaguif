@@ -30,7 +30,7 @@ import org.exbin.jaguif.addon.catalog.operation.CatalogModuleDetailOperation;
 import org.exbin.jaguif.addon.manager.api.AddonManagerModuleApi;
 import org.exbin.jaguif.addon.manager.api.RepositoryAddonRecord;
 import org.exbin.jaguif.addon.manager.api.AddonManagerPage;
-import org.exbin.jaguif.addon.manager.api.AddonPageRefreshFilter;
+import org.exbin.jaguif.addon.manager.api.AddonPageContentFilter;
 import org.exbin.jaguif.addon.manager.api.AddonRecord;
 import org.exbin.jaguif.addon.manager.api.operation.AddonCartOperation;
 import org.exbin.jaguif.addon.manager.api.operation.AddonCartOperationType;
@@ -60,7 +60,7 @@ public class AddonsCatalogPage extends AbstractTabPagesComponent implements Addo
     protected final List<ItemChangedListener> itemChangedListeners = new ArrayList<>();
     protected @Nullable AddonCatalogService addonCatalogService;
 
-    protected AddonPageRefreshFilter filter = new AddonPageRefreshFilter();
+    protected AddonPageContentFilter filter = new AddonPageContentFilter();
     protected @Nullable AddonsManagementContext managementContext;
     protected @Nullable UpdateAvailabilityManagement availableModuleUpdates;
     protected @Nullable List<RepositoryAddonRecord> addonItems;
@@ -134,17 +134,17 @@ public class AddonsCatalogPage extends AbstractTabPagesComponent implements Addo
     }
 
     @Override
-    public AddonPageRefreshFilter getFilter() {
+    public AddonPageContentFilter getFilter() {
         return filter;
     }
 
     @Override
-    public void setFilter(AddonPageRefreshFilter filter) {
+    public void setFilter(AddonPageContentFilter filter) {
         this.filter = filter;
     }
 
     @Override
-    public void refreshContent() {
+    public void pageShown() {
         if (managementContext == null) {
             return;
         }

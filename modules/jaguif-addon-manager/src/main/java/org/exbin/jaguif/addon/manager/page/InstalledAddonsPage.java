@@ -25,7 +25,7 @@ import org.exbin.jaguif.App;
 import org.exbin.jaguif.addon.manager.api.operation.AddonCartOperation;
 import org.exbin.jaguif.addon.manager.api.AddonManagerModuleApi;
 import org.exbin.jaguif.addon.manager.api.AddonManagerPage;
-import org.exbin.jaguif.addon.manager.api.AddonPageRefreshFilter;
+import org.exbin.jaguif.addon.manager.api.AddonPageContentFilter;
 import org.exbin.jaguif.addon.manager.api.AddonRecord;
 import org.exbin.jaguif.addon.manager.api.operation.AddonCartOperationType;
 import org.exbin.jaguif.addon.manager.api.AddonsListComponent;
@@ -53,7 +53,7 @@ public class InstalledAddonsPage extends AbstractTabPagesComponent implements Ad
     protected @Nullable AddonsListComponent listComponent;
     protected final List<ItemChangedListener> itemChangedListeners = new ArrayList<>();
 
-    protected AddonPageRefreshFilter filter = new AddonPageRefreshFilter();
+    protected AddonPageContentFilter filter = new AddonPageContentFilter();
     protected @Nullable AddonsManagementContext managementContext;
     protected @Nullable List<AddonRecord> addonItems = null;
 
@@ -138,17 +138,17 @@ public class InstalledAddonsPage extends AbstractTabPagesComponent implements Ad
     }
 
     @Override
-    public AddonPageRefreshFilter getFilter() {
+    public AddonPageContentFilter getFilter() {
         return filter;
     }
 
     @Override
-    public void setFilter(AddonPageRefreshFilter filter) {
+    public void setFilter(AddonPageContentFilter filter) {
         this.filter = filter;
     }
 
     @Override
-    public void refreshContent() {
+    public void pageShown() {
         if (managementContext == null) {
             return;
         }

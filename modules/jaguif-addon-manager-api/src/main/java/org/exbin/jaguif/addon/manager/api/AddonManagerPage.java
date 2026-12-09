@@ -36,17 +36,17 @@ public interface AddonManagerPage extends TabPagesComponent {
      *
      * @return filter condition
      */
-    AddonPageRefreshFilter getFilter();
+    AddonPageContentFilter getFilter();
 
     /**
      * Sets filter condition.
      *
      * @param filter filter
      */
-    void setFilter(AddonPageRefreshFilter filter);
+    void setFilter(AddonPageContentFilter filter);
 
     /**
-     * Refreshes content of the page.
+     * Notifies that page is activated for showing.
      */
-    void refreshContent();
+    void pageShown();
 }

@@ -17,13 +17,15 @@ package org.exbin.jaguif.addon.manager.api;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
- * Addon manager page content refresh filter.
+ * Addon manager page content content filter.
  */
 @NullMarked
-public class AddonPageRefreshFilter {
+public class AddonPageContentFilter {
 
     protected String searchCondition = "";
     protected List<AddonPageFilter> filters = new ArrayList<>();
@@ -42,5 +44,39 @@ public class AddonPageRefreshFilter {
 
     public void setFilters(List<AddonPageFilter> filters) {
         this.filters = filters;
+    }
+
+    public void setContentFilter(AddonPageContentFilter filter) {
+        searchCondition = filter.searchCondition;
+        filters.clear();
+        for (AddonPageFilter pageFilter : filters) {
+            filters.add(pageFilter.createCopy());
+        }
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 5;
+        hash = 83 * hash + Objects.hashCode(this.searchCondition);
+        hash = 83 * hash + Objects.hashCode(this.filters);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final AddonPageContentFilter other = (AddonPageContentFilter) obj;
+        if (!Objects.equals(this.searchCondition, other.searchCondition)) {
+            return false;
+        }
+        return Objects.equals(this.filters, other.filters);
     }
 }

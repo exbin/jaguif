@@ -39,6 +39,10 @@ public class CategoryRecord {
         return category.getName();
     }
 
+    public AddonCategory getCategory() {
+        return category;
+    }
+
     public boolean isSelected() {
         return selected;
     }

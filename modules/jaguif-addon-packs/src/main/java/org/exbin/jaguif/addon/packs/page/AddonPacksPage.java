@@ -28,7 +28,7 @@ import org.exbin.jaguif.addon.catalog.api.AddonCatalogService;
 import org.exbin.jaguif.addon.manager.api.AddonManagerModuleApi;
 import org.exbin.jaguif.addon.manager.api.RepositoryAddonRecord;
 import org.exbin.jaguif.addon.manager.api.AddonManagerPage;
-import org.exbin.jaguif.addon.manager.api.AddonPageRefreshFilter;
+import org.exbin.jaguif.addon.manager.api.AddonPageContentFilter;
 import org.exbin.jaguif.addon.manager.api.AddonRecord;
 import org.exbin.jaguif.addon.manager.api.AddonsListComponent;
 import org.exbin.jaguif.addon.manager.api.AddonsListComponentController;
@@ -55,7 +55,8 @@ public class AddonPacksPage extends AbstractTabPagesComponent implements AddonMa
     protected final List<ItemChangedListener> itemChangedListeners = new ArrayList<>();
     protected AddonCatalogService addonCatalogService;
 
-    protected AddonPageRefreshFilter filter = new AddonPageRefreshFilter();
+    protected AddonPageContentFilter filter = new AddonPageContentFilter();
+    protected boolean refreshNeeded = true;
     protected AddonsManagementContext managementContext;
     protected List<RepositoryAddonRecord> addonItems;
 
@@ -119,19 +120,27 @@ public class AddonPacksPage extends AbstractTabPagesComponent implements AddonMa
     }
 
     @Override
-    public AddonPageRefreshFilter getFilter() {
+    public AddonPageContentFilter getFilter() {
         return filter;
     }
 
     @Override
-    public void setFilter(AddonPageRefreshFilter filter) {
-        this.filter = filter;
+    public void setFilter(AddonPageContentFilter filter) {
+        if (!this.filter.equals(filter)) {
+            this.filter = filter;
+            refreshNeeded = true;
+        }
     }
 
     @Override
-    public void refreshContent() {
+    public void pageShown() {
         if (managementContext == null) {
             return;
+        }
+        
+        if (refreshNeeded) {
+            
+            refreshNeeded = false;
         }
 
         managementContext.runOperation(() -> {

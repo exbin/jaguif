@@ -18,6 +18,7 @@ package org.exbin.jaguif.addon.manager.filter;
 import java.util.ArrayList;
 import java.util.List;
 import org.exbin.jaguif.addon.manager.api.AddonCategory;
+import org.exbin.jaguif.addon.manager.api.AddonPageFilter;
 import org.exbin.jaguif.addon.manager.api.filter.CategoryPageFilter;
 import org.jspecify.annotations.NullMarked;
 import org.exbin.jaguif.addon.manager.gui.CategoryRecord;
@@ -70,6 +71,20 @@ public class CategoryFilter implements CategoryPageFilter {
         return mode;
     }
 
+    @Override
+    public AddonPageFilter createCopy() {
+        CategoryFilter categoryFilter = new CategoryFilter();
+        categoryFilter.mode = mode;
+        if (addonCategories != null) {
+            for (CategoryRecord addonCategory : addonCategories) {
+                CategoryRecord categoryRecord = new CategoryRecord(addonCategory.getCategory());
+                categoryRecord.setSelected(addonCategory.isSelected());
+                categoryFilter.addonCategories.add(categoryRecord);
+            }
+        }
+        return categoryFilter;
+    }
+
     public void setMode(Mode mode) {
         this.mode = mode;
     }
@@ -82,8 +97,7 @@ public class CategoryFilter implements CategoryPageFilter {
         getRecord(id).setSelected(selected);
     }
 
-    public @Nullable
-    CategoryRecord getRecord(String id) {
+    public @Nullable CategoryRecord getRecord(String id) {
         for (CategoryRecord addonCategory : addonCategories) {
             if (id.equals(addonCategory.getId())) {
                 return addonCategory;
