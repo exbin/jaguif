@@ -15,7 +15,6 @@
  */
 package org.exbin.jaguif.document.text;
 
-import org.exbin.jaguif.document.text.action.FindReplaceActions;
 import org.exbin.jaguif.document.text.action.TextColorAction;
 import org.exbin.jaguif.document.text.action.WordWrappingAction;
 import org.exbin.jaguif.document.text.action.PropertiesAction;
@@ -25,7 +24,6 @@ import java.io.File;
 import java.util.ResourceBundle;
 import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NullMarked;
-import javax.swing.Action;
 import javax.swing.JPopupMenu;
 import javax.swing.filechooser.FileFilter;
 import org.exbin.jaguif.App;
@@ -44,9 +42,7 @@ import org.exbin.jaguif.menu.api.MenuModuleApi;
 import org.exbin.jaguif.text.encoding.EncodingsManager;
 import org.exbin.jaguif.text.font.TextFontModule;
 import org.exbin.jaguif.text.font.action.TextFontAction;
-import org.exbin.jaguif.toolbar.api.ToolBarModuleApi;
 import org.exbin.jaguif.context.api.ContextModuleApi;
-import org.exbin.jaguif.contribution.api.ActionSequenceContribution;
 import org.exbin.jaguif.contribution.api.GroupSequenceContributionRule;
 import org.exbin.jaguif.contribution.api.PositionSequenceContributionRule;
 import org.exbin.jaguif.contribution.api.SeparationSequenceContributionRule;
@@ -71,20 +67,16 @@ import org.exbin.jaguif.options.settings.api.SettingsComponentContribution;
 import org.exbin.jaguif.options.settings.api.SettingsPageContribution;
 import org.exbin.jaguif.options.settings.api.SettingsPageContributionRule;
 import org.exbin.jaguif.text.font.contribution.TextFontContribution;
-import org.exbin.jaguif.toolbar.api.ToolBarDefinitionManagement;
 import org.exbin.jaguif.action.api.clipboard.ClipboardOperationActions;
 import org.exbin.jaguif.context.api.ContextMonitoringRegistration;
 
 /**
- * Text editor module.
+ * Text document module.
  */
 @NullMarked
 public class DocumentTextModule implements Module {
 
     public static final String MODULE_ID = ModuleUtils.getModuleIdByApi(DocumentTextModule.class);
-
-    public static final String EDIT_FIND_MENU_GROUP_ID = MODULE_ID + ".editFindMenuGroup";
-    public static final String EDIT_FIND_TOOL_BAR_GROUP_ID = MODULE_ID + ".editFindToolBarGroup";
 
     public static final String TEXT_POPUP_MENU_ID = MODULE_ID + ".textPopupMenu";
     public static final String TEXT_POPUP_VIEW_GROUP_ID = MODULE_ID + ".viewPopupMenuGroup";
@@ -102,7 +94,6 @@ public class DocumentTextModule implements Module {
     private @Nullable ResourceBundle resourceBundle;
     private @Nullable TextStatusPanel textStatusPanel;
 
-    private @Nullable FindReplaceActions findReplaceActions;
     private @Nullable EncodingsManager encodingsManager;
 
     public DocumentTextModule() {
@@ -245,15 +236,6 @@ public class DocumentTextModule implements Module {
         return textStatusPanel;
     }
 
-    private FindReplaceActions getFindReplaceActions() {
-        if (findReplaceActions == null) {
-            findReplaceActions = new FindReplaceActions();
-            findReplaceActions.init(getResourceBundle());
-        }
-
-        return findReplaceActions;
-    }
-
     private TextFontAction createTextFontAction() {
         TextFontModule textFontModule = App.getModule(TextFontModule.class);
         return textFontModule.createTextFontAction();
@@ -312,43 +294,6 @@ public class DocumentTextModule implements Module {
         PropertiesAction propertiesAction = new PropertiesAction();
         propertiesAction.init(getResourceBundle());
         return propertiesAction;
-    }
-
-    public void registerEditFindMenuActions() {
-        /* getFindReplaceActions();
-        MenuModuleApi menuModule = App.getModule(MenuModuleApi.class);
-        MenuDefinitionManagement mgmt = menuModule.getMainMenuManager(MODULE_ID).getSubMenu(MenuModuleApi.EDIT_SUBMENU_ID);
-        SequenceContribution contribution = mgmt.registerMenuGroup(EDIT_FIND_MENU_GROUP_ID);
-        mgmt.registerMenuRule(contribution, new PositionSequenceContributionRule(PositionSequenceContributionRule.PositionMode.MIDDLE));
-        mgmt.registerMenuRule(contribution, new SeparationSequenceContributionRule(SeparationSequenceContributionRule.SeparationMode.AROUND));
-        contribution = mgmt.registerMenuItem(findReplaceActions.createEditFindAction());
-        mgmt.registerMenuRule(contribution, new GroupSequenceContributionRule(EDIT_FIND_MENU_GROUP_ID));
-        contribution = mgmt.registerMenuItem(findReplaceActions.createEditFindAgainAction());
-        mgmt.registerMenuRule(contribution, new GroupSequenceContributionRule(EDIT_FIND_MENU_GROUP_ID));
-        contribution = mgmt.registerMenuItem(findReplaceActions.createEditReplaceAction());
-        mgmt.registerMenuRule(contribution, new GroupSequenceContributionRule(EDIT_FIND_MENU_GROUP_ID)); */
-    }
-
-    public void registerEditFindToolBarActions() {
-        getFindReplaceActions();
-        ToolBarModuleApi toolBarModule = App.getModule(ToolBarModuleApi.class);
-        ToolBarDefinitionManagement mgmt = toolBarModule.getMainToolBarDefinition(MODULE_ID);
-        SequenceContribution contribution = mgmt.registerToolBarGroup(EDIT_FIND_TOOL_BAR_GROUP_ID);
-        mgmt.registerToolBarRule(contribution, new PositionSequenceContributionRule(PositionSequenceContributionRule.PositionMode.MIDDLE));
-        mgmt.registerToolBarRule(contribution, new SeparationSequenceContributionRule(SeparationSequenceContributionRule.SeparationMode.AROUND));
-        contribution = new ActionSequenceContribution() {
-            @Override
-            public Action createAction() {
-                return findReplaceActions.createEditFindAction();
-            }
-
-            @Override
-            public String getContributionId() {
-                return FindReplaceActions.EditFindAction.ACTION_ID;
-            }
-        };
-        mgmt.registerToolBarContribution(contribution);
-        mgmt.registerToolBarRule(contribution, new GroupSequenceContributionRule(EDIT_FIND_TOOL_BAR_GROUP_ID));
     }
 
     public void registerToolsOptionsMenuActions() {
