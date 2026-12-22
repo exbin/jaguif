@@ -22,7 +22,7 @@ import org.exbin.jaguif.options.settings.api.SettingsOptions;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Options for recently opened files.
+ * Options for recently opened documents.
  */
 @NullMarked
 public class RecentFilesOptions implements SettingsOptions {

@@ -49,8 +49,8 @@ public class RecentFilesActions {
     protected @Nullable FilesController filesController;
     protected @Nullable OptionsStorage optionsStorage;
 
-    protected final List<RecentItem> recentFiles = new ArrayList<>();
-    protected final List<JMenu> fileOpenRecentMenus = new ArrayList<>();
+    protected final List<RecentItem> recentDocuments = new ArrayList<>();
+    protected final List<JMenu> openRecentMenus = new ArrayList<>();
 
     public RecentFilesActions() {
     }
@@ -77,7 +77,7 @@ public class RecentFilesActions {
         MenuBuilder menuBuilder = menuModule.getMenuBuilder();
         JMenu fileOpenRecentMenu = menuBuilder.createMenu();
         fileOpenRecentMenu.setAction(fileOpenRecentAction);
-        recentFiles.clear();
+        recentDocuments.clear();
         if (optionsStorage != null) {
             loadState(fileOpenRecentMenu);
         }
@@ -86,7 +86,7 @@ public class RecentFilesActions {
 
     private void loadState(JMenu fileOpenRecentMenu) {
         RecentFilesOptions recentFilesOptions = new RecentFilesOptions(optionsStorage);
-        recentFiles.clear();
+        recentDocuments.clear();
         int recent = 1;
         while (recent < 14) {
             String filePath = recentFilesOptions.getFilePath(recent).orElse(null);
@@ -95,21 +95,21 @@ public class RecentFilesActions {
             if (filePath == null) {
                 break;
             }
-            recentFiles.add(new RecentItem(filePath, moduleName, fileMode));
+            recentDocuments.add(new RecentItem(filePath, moduleName, fileMode));
             recent++;
         }
         rebuildRecentFilesMenu(fileOpenRecentMenu);
-        fileOpenRecentMenus.add(fileOpenRecentMenu);
+        openRecentMenus.add(fileOpenRecentMenu);
     }
 
     private void saveState() {
         RecentFilesOptions recentFilesParameters = new RecentFilesOptions(optionsStorage);
-        for (int i = 0; i < recentFiles.size(); i++) {
-            recentFilesParameters.setFilePath(recentFiles.get(i).getFileName(), i + 1);
-            recentFilesParameters.setModuleName(recentFiles.get(i).getModuleName(), i + 1);
-            recentFilesParameters.setFileMode(recentFiles.get(i).getFileMode(), i + 1);
+        for (int i = 0; i < recentDocuments.size(); i++) {
+            recentFilesParameters.setFilePath(recentDocuments.get(i).getFileName(), i + 1);
+            recentFilesParameters.setModuleName(recentDocuments.get(i).getModuleName(), i + 1);
+            recentFilesParameters.setFileMode(recentDocuments.get(i).getFileMode(), i + 1);
         }
-        recentFilesParameters.remove(recentFiles.size() + 1);
+        recentFilesParameters.remove(recentDocuments.size() + 1);
         optionsStorage.flush();
     }
 
@@ -117,8 +117,8 @@ public class RecentFilesActions {
         MenuModuleApi menuModule = App.getModule(MenuModuleApi.class);
         MenuBuilder menuBuilder = menuModule.getMenuBuilder();
         fileOpenRecentMenu.removeAll();
-        for (int recentFileIndex = 0; recentFileIndex < recentFiles.size(); recentFileIndex++) {
-            String filename = recentFiles.get(recentFileIndex).getFileName();
+        for (int recentFileIndex = 0; recentFileIndex < recentDocuments.size(); recentFileIndex++) {
+            String filename = recentDocuments.get(recentFileIndex).getFileName();
             File file = new File(filename);
             JMenuItem menuItem = menuBuilder.createMenuItem();
             menuItem.setText(file.getName());
@@ -141,7 +141,7 @@ public class RecentFilesActions {
                     JMenuItem sourceMenuItem = (JMenuItem) e.getSource();
                     for (int itemIndex = 0; itemIndex < fileOpenRecentMenu.getItemCount(); itemIndex++) {
                         if (sourceMenuItem.equals(fileOpenRecentMenu.getItem(itemIndex))) {
-                            RecentItem recentItem = recentFiles.get(itemIndex);
+                            RecentItem recentItem = recentDocuments.get(itemIndex);
                             FileType fileType = null;
                             List<FileType> registeredFileTypes = filesController.getRegisteredFileTypes();
                             for (FileType regFileType : registeredFileTypes) {
@@ -158,8 +158,8 @@ public class RecentFilesActions {
 
                                 if (itemIndex > 0) {
                                     // Move recent item on top
-                                    recentFiles.remove(itemIndex);
-                                    recentFiles.add(0, recentItem);
+                                    recentDocuments.remove(itemIndex);
+                                    recentDocuments.add(0, recentItem);
                                     rebuildRecentFilesMenu(fileOpenRecentMenu);
                                 }
                             } catch (URISyntaxException ex) {
@@ -172,7 +172,7 @@ public class RecentFilesActions {
 
             fileOpenRecentMenu.add(menuItem);
         }
-        fileOpenRecentMenu.setEnabled(!recentFiles.isEmpty());
+        fileOpenRecentMenu.setEnabled(!recentDocuments.isEmpty());
     }
 
     @Nullable
@@ -186,21 +186,21 @@ public class RecentFilesActions {
 
     public void updateRecentFilesList(URI fileUri, @Nullable FileType fileType) {
         int i = 0;
-        while (i < recentFiles.size()) {
-            RecentItem recentItem = recentFiles.get(i);
+        while (i < recentDocuments.size()) {
+            RecentItem recentItem = recentDocuments.get(i);
             if (fileUri.toString().equals(recentItem.getFileName())) {
-                recentFiles.remove(i);
+                recentDocuments.remove(i);
             }
             i++;
         }
 
-        recentFiles.add(0, new RecentItem(fileUri.toString(), "", fileType != null ? fileType.getFileTypeId() : null));
-        if (recentFiles.size() > 15) {
-            recentFiles.remove(15);
+        recentDocuments.add(0, new RecentItem(fileUri.toString(), "", fileType != null ? fileType.getFileTypeId() : null));
+        if (recentDocuments.size() > 15) {
+            recentDocuments.remove(15);
         }
 
         // TODO Replace with state change
-        for (JMenu fileOpenRecentMenu : fileOpenRecentMenus) {
+        for (JMenu fileOpenRecentMenu : openRecentMenus) {
             rebuildRecentFilesMenu(fileOpenRecentMenu);
         }
     }
@@ -208,7 +208,7 @@ public class RecentFilesActions {
     /**
      * Class for representation of recently opened or saved files.
      */
-    public class RecentItem {
+    public static class RecentItem {
 
         private @Nullable String fileName;
         private @Nullable String moduleName;
