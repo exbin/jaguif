@@ -251,8 +251,19 @@ public class RecentFilesActions {
     @NullMarked
     public interface FilesController {
 
-        void openRecentFile(URI fileUri, @Nullable FileType fileType);
+        /**
+         * Opens recent file.
+         *
+         * @param documentUri document URI
+         * @param fileType file type
+         */
+        void openRecentFile(URI documentUri, @Nullable FileType fileType);
 
+        /**
+         * Returns registered file types.
+         *
+         * @return registered file types
+         */
         List<FileType> getRegisteredFileTypes();
     }
 }

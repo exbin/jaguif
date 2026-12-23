@@ -203,10 +203,29 @@ public class MultiDocumentPanel extends javax.swing.JPanel {
     @NullMarked
     public interface Controller {
 
+        /**
+         * Notifies active index changed.
+         *
+         * @param index index changed
+         */
         void activeIndexChanged(int index);
 
+        /**
+         * Invokes popup menu.
+         *
+         * @param index document index
+         * @param component component
+         * @param positionX position X
+         * @param positionY position Y
+         */
         void showPopupMenu(int index, Component component, int positionX, int positionY);
 
+        /**
+         * Reports document moved.
+         *
+         * @param position document position
+         * @param targetPosition target position
+         */
         void documentMoved(int position, int targetPosition);
     }
 }

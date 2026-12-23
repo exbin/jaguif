@@ -24,11 +24,21 @@ import org.exbin.jaguif.utils.OkCancelControlComponent;
 @NullMarked
 public interface UndoManagerControlController {
 
+    /**
+     * Invokes control action.
+     *
+     * @param actionType control action type
+     */
     void controlActionPerformed(ControlActionType actionType);
 
     @NullMarked
     public interface UndoManagerControlComponent extends OkCancelControlComponent {
 
+        /**
+         * Performs button click.
+         *
+         * @param actionType control action type
+         */
         void performClick(ControlActionType actionType);
     }
 

@@ -27,6 +27,13 @@ import javax.swing.JTextArea;
 @NullMarked
 public interface TextSearchService {
 
+    /**
+     * Invokes search of the text.
+     *
+     * @param textArea source text
+     * @param findTextParameters search parameter
+     * @return search result
+     */
     Optional<FoundMatch> findText(JTextArea textArea, FindTextParameters findTextParameters);
 
     @NullMarked

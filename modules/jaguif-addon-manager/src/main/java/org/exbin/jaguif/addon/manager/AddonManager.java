@@ -113,7 +113,7 @@ public class AddonManager implements AddonsManagementCartController, AddonsManag
             }
 
             operation.run();
-            statusListener.clear();
+            statusListener.clearStatus();
         });
     }
 
@@ -557,16 +557,40 @@ public class AddonManager implements AddonsManagementCartController, AddonsManag
     @NullMarked
     public interface AddonManagerStatusListener {
 
+        /**
+         * Sets progress bar status message.
+         *
+         * @param status status message
+         */
         void setProgressStatus(String status);
 
+        /**
+         * Sets control panel status text.
+         *
+         * @param text status text
+         */
         void setStatusLabel(String text);
 
-        void clear();
+        /**
+         * Clear control panel status.
+         */
+        void clearStatus();
 
+        /**
+         * Sets available updates count.
+         *
+         * @param updatesCount available updates count
+         */
         void setAvailableUpdates(int updatesCount);
 
+        /**
+         * Sets mode for manual only updates.
+         */
         void setManualOnlyMode();
 
+        /**
+         * Sets mode for no remote catalog available.
+         */
         void setCatalogNotAvailable();
     }
 }

@@ -173,7 +173,7 @@ public class ModifiedDocumentsPanel extends javax.swing.JPanel {
             for (int i = 0; i < selectedIndices.length; i++) {
                 int selectedIndex = selectedIndices[i];
                 Document document = documents.get(selectedIndex - shift);
-                if (controller.saveFile(document)) {
+                if (controller.saveDocument(document)) {
                     DefaultListModel<String> listModel = (DefaultListModel<String>) filesList.getModel();
                     listModel.remove(selectedIndex - shift);
                     documents.remove(selectedIndex - shift);
@@ -195,7 +195,7 @@ public class ModifiedDocumentsPanel extends javax.swing.JPanel {
             int size = documents.size();
             for (int index = 0; index < size; index++) {
                 Document document = documents.get(index - shift);
-                if (controller.saveFile(document)) {
+                if (controller.saveDocument(document)) {
                     DefaultListModel<String> listModel = (DefaultListModel<String>) filesList.getModel();
                     listModel.remove(index - shift);
                     documents.remove(index - shift);
@@ -236,10 +236,24 @@ public class ModifiedDocumentsPanel extends javax.swing.JPanel {
     @NullMarked
     public interface Controller {
 
-        boolean saveFile(Document document);
+        /**
+         * Saves specific document.
+         *
+         * @param document document
+         * @return true if successful
+         */
+        boolean saveDocument(Document document);
 
+        /**
+         * Discards specific documents.
+         *
+         * @param documents documents
+         */
         void discardAll(List<Document> documents);
 
+        /**
+         * Canels operation.
+         */
         void cancel();
     }
 }

@@ -23,5 +23,10 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public interface ProjectProvider {
 
+    /**
+     * Returns project type.
+     *
+     * @return project type
+     */
     ProjectType getProjectType();
 }

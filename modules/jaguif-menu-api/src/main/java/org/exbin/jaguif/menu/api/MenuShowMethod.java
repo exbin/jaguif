@@ -30,5 +30,5 @@ public interface MenuShowMethod {
      * @param x x coordinate
      * @param y y coordinate
      */
-    void show(@Nullable Component invoker, int x, int y);
+    void showMenu(@Nullable Component invoker, int x, int y);
 }

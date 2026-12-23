@@ -445,8 +445,14 @@ public class AddonsManagerControlPanel extends javax.swing.JPanel implements Clo
 
     public interface Controller extends CloseControlController {
 
+        /**
+         * Performs update all action.
+         */
         void performUpdateAll();
 
+        /**
+         * Performs refresh.
+         */
         void performRefresh();
     }
 }

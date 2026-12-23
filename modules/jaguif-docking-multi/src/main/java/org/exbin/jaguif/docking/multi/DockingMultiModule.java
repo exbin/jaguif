@@ -76,7 +76,7 @@ public class DockingMultiModule implements DockingMultiModuleApi {
         final WindowHandler dialog = windowModule.createDialog(modifiedDocumentsPanel);
         modifiedDocumentsPanel.setController(new ModifiedDocumentsPanel.Controller() {
             @Override
-            public boolean saveFile(Document document) {
+            public boolean saveDocument(Document document) {
                 EditableDocument editableDocument = (EditableDocument) document;
                 Optional<DocumentSource> optDocumentSource = editableDocument.getDocumentSource();
                 if (optDocumentSource.isPresent() && !(optDocumentSource.get() instanceof EmptyDocumentSource)) {

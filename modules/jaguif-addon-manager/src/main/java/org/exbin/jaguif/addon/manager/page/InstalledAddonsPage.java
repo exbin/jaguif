@@ -184,9 +184,13 @@ public class InstalledAddonsPage extends AbstractTabPagesComponent implements Ad
 
     public interface ItemChangedListener {
 
+        /**
+         * Notifies item changed.
+         */
         void itemChanged();
     }
 
+    @NullMarked
     public static class Contribution implements ComponentTabPagesContribution {
 
         @Override

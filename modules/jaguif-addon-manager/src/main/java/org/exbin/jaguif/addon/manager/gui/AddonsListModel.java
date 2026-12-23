@@ -56,10 +56,22 @@ public class AddonsListModel extends AbstractListModel<AddonRecord> {
         }
     }
 
+    @NullMarked
     public interface RecordsProvider {
 
+        /**
+         * Returns items count.
+         *
+         * @return items count
+         */
         int getItemsCount();
 
+        /**
+         * Returns item record.
+         *
+         * @param index item record index
+         * @return item record
+         */
         AddonRecord getItem(int index);
     }
 }

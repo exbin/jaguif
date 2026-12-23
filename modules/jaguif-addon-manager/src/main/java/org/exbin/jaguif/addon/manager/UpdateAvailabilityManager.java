@@ -138,6 +138,11 @@ public class UpdateAvailabilityManager implements UpdateAvailabilityManagement {
     @NullMarked
     public interface AvailableModulesChangeListener {
 
-        void changed(UpdateAvailabilityManager availableModuleUpdates);
+        /**
+         * Notifies available modules change.
+         *
+         * @param availableModuleChanges available modules changes
+         */
+        void changed(UpdateAvailabilityManager availableModuleChanges);
     }
 }

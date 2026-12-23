@@ -195,6 +195,9 @@ public class AddonPacksPage extends AbstractTabPagesComponent implements AddonMa
 
     public interface ItemChangedListener {
 
+        /**
+         * Notifies item changed.
+         */
         void itemChanged();
     }
 

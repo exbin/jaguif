@@ -85,6 +85,7 @@ public class DocumentRecentModule implements Module {
                 @Override
                 public void openRecentFile(URI fileUri, @Nullable FileType fileType) {
                     FileModuleApi fileModule = App.getModule(FileModuleApi.class);
+                    // TODO type
                     fileModule.openFile(fileUri);
                 }
 

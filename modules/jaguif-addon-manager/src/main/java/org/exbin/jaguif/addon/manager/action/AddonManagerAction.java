@@ -92,7 +92,7 @@ public class AddonManagerAction extends AbstractAction {
             }
 
             @Override
-            public void clear() {
+            public void clearStatus() {
                 controlPanel.setStatusLabel("");
             }
 

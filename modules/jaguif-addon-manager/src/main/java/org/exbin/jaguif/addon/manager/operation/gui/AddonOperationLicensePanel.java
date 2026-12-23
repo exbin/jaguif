@@ -209,6 +209,11 @@ public class AddonOperationLicensePanel extends javax.swing.JPanel {
 
     public interface Controller {
 
+        /**
+         * Notifies chage of state of approval state.
+         *
+         * @param toApprove approval state
+         */
         void approvalStateChanged(int toApprove);
     }
 }

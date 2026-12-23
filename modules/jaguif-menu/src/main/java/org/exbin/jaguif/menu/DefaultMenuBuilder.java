@@ -62,7 +62,7 @@ public class DefaultMenuBuilder implements MenuBuilder {
         return new JPopupMenu() {
             @Override
             public void show(@Nullable Component invoker, int x, int y) {
-                showMethod.show(invoker, x, y);
+                showMethod.showMenu(invoker, x, y);
             }
         };
     }

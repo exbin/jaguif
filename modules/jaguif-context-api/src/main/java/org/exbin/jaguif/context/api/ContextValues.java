@@ -25,7 +25,7 @@ import org.jspecify.annotations.NullMarked;
 public interface ContextValues {
 
     /**
-     * Gets one of this object's properties using the associated key.
+     * Returns one of this object's properties using the associated key.
      *
      * @param key identifier
      * @return property value
