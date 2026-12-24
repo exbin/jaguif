@@ -15,9 +15,12 @@
  */
 package org.exbin.jaguif.progress.api;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Operation capable reporting activity progress detail.
  */
+@NullMarked
 public interface OperationActivityDetailStateListener {
 
     /**

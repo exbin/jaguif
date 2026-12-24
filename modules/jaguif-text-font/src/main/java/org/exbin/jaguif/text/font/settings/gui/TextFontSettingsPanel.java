@@ -294,6 +294,12 @@ public class TextFontSettingsPanel extends javax.swing.JPanel implements Setting
     @NullMarked
     public interface Controller {
 
+        /**
+         * Invokes font change action.
+         *
+         * @param currentFont current font
+         * @return result font
+         */
         @Nullable
         Font changeFont(Font currentFont);
     }

@@ -78,6 +78,12 @@ public interface CheckForUpdateService {
     @NullMarked
     public interface BackgroundCheckListener {
 
+        /**
+         * Returns result for check for available update.
+         *
+         * @param result result
+         * @param updateVersion update version
+         */
         void checkFinished(CheckForUpdateResult result, VersionNumbers updateVersion);
     }
 }

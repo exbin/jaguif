@@ -49,6 +49,7 @@ public class CutAction extends AbstractAction implements ActionContextChange {
         actionModule.initAction(this, resourceBundle, ACTION_ID);
         putValue(Action.ACCELERATOR_KEY, javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_X, ActionUtils.getMetaMask()));
         putValue(ActionConsts.ACTION_CONTEXT_CHANGE, this);
+        setEnabled(false);
     }
 
     @Override

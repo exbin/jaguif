@@ -48,6 +48,7 @@ public class SelectAllAction extends AbstractAction implements ActionContextChan
         actionModule.initAction(this, resourceBundle, ACTION_ID);
         putValue(Action.ACCELERATOR_KEY, javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A, ActionUtils.getMetaMask()));
         putValue(ActionConsts.ACTION_CONTEXT_CHANGE, this);
+        setEnabled(false);
     }
 
     @Override

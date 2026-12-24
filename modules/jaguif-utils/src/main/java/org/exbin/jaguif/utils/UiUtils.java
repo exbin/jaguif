@@ -182,8 +182,14 @@ public class UiUtils {
         }
     }
 
+    @NullMarked
     public interface InstanceCreator<U> {
 
+        /**
+         * Creates instance.
+         *
+         * @return instance
+         */
         U createInstance();
     }
 }

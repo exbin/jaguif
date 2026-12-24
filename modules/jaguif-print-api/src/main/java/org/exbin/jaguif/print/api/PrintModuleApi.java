@@ -30,6 +30,11 @@ public interface PrintModuleApi extends Module {
     public static final String MODULE_ID = ModuleUtils.getModuleIdByApi(PrintModuleApi.class);
     public static final String SEARCH_MENU_GROUP_ID = MODULE_ID + ".searchMenuGroup";
 
+    /**
+     * Returns resource bungle.
+     *
+     * @return resource bungle
+     */
     ResourceBundle getResourceBundle();
 
     /**

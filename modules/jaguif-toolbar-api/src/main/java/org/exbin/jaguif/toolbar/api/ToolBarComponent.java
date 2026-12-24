@@ -25,7 +25,17 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public interface ToolBarComponent {
 
+    /**
+     * Creates instance of the component.
+     *
+     * @return component instance
+     */
     JComponent getComponent();
 
+    /**
+     * Returns action.
+     *
+     * @return action
+     */
     Action getAction();
 }

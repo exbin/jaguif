@@ -25,5 +25,10 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public interface TextEncodingInference extends InferenceOptions {
 
+    /**
+     * Returns active encoding
+     *
+     * @return encoding
+     */
     Optional<String> getEncoding();
 }

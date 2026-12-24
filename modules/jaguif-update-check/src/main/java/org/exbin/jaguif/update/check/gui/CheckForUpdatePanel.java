@@ -279,6 +279,9 @@ public class CheckForUpdatePanel extends javax.swing.JPanel implements Hyperlink
 
     public interface Controller {
 
+        /**
+         * Checks whether update is available.
+         */
         void checkForUpdate();
     }
 }

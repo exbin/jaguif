@@ -225,6 +225,10 @@ public class SettingsAction extends AbstractAction {
     @NullMarked
     public interface SettingsPagesProvider {
 
+        /**
+         * Registers settings page.
+         * @param settingsPageReceiver settings page receiver
+         */
         void registerSettingsPages(SettingsPageReceiver settingsPageReceiver);
     }
 }

@@ -90,6 +90,7 @@ public interface OptionsSettingsManagement {
     /**
      * Returns options settings builder.
      *
+     * @param <T> settings type
      * @param settingsClass settings class
      * @return options settings builder
      */
