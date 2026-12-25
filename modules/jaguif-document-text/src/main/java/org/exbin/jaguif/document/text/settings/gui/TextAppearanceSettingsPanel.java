@@ -26,7 +26,7 @@ import org.exbin.jaguif.options.settings.api.SettingsOptionsProvider;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Text encoding settings panel.
+ * Text appearance settings panel.
  */
 @NullMarked
 public class TextAppearanceSettingsPanel extends javax.swing.JPanel implements SettingsComponent {
@@ -83,14 +83,15 @@ public class TextAppearanceSettingsPanel extends javax.swing.JPanel implements S
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(wordWrapCheckBox, javax.swing.GroupLayout.DEFAULT_SIZE, 274, Short.MAX_VALUE)
+                .addComponent(wordWrapCheckBox, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(wordWrapCheckBox))
+                .addComponent(wordWrapCheckBox)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 

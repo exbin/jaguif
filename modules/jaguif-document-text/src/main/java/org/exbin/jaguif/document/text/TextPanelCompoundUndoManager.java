@@ -127,7 +127,7 @@ public class TextPanelCompoundUndoManager extends AbstractUndoableEdit implement
     public boolean canRedo() {
         return !edits.isEmpty() && pointer < edits.size() - 1;
     }
-    
+
     public void setUndoRedoChangeListener(UndoRedoChangeListener undoRedoChangeListener) {
         this.undoRedoChangeListener = undoRedoChangeListener;
     }

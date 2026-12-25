@@ -55,11 +55,11 @@ public class SyntaxTextDocument implements ContextDocument, ComponentDocument, F
 
     protected final SyntaxTextPanel textPanel = new SyntaxTextPanel();
 
-    protected String title;
-    protected DocumentSource documentSource = null;
-    protected ContextStateManagement contextManager;
-    protected DialogParentComponent dialogParentComponent;
-    protected UndoRedoController undoRedoControl = null;
+    protected @Nullable String title;
+    protected @Nullable DocumentSource documentSource = null;
+    protected @Nullable ContextStateManagement contextManager;
+    protected @Nullable DialogParentComponent dialogParentComponent;
+    protected @Nullable UndoRedoController undoRedoControl = null;
     protected SyntaxTextPanelComponent textPanelComponent;
     public SyntaxTextDocument() {
         init();

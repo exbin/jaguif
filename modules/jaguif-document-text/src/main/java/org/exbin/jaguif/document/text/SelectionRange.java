@@ -26,8 +26,8 @@ import javax.annotation.concurrent.Immutable;
 @Immutable
 public class SelectionRange {
 
-    private final int start;
-    private final int end;
+    protected final int start;
+    protected final int end;
 
     /**
      * Creates empty selection range.

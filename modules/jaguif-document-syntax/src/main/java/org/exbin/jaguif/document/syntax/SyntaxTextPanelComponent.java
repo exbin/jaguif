@@ -32,7 +32,7 @@ import org.exbin.jaguif.document.syntax.gui.SyntaxTextPanel;
 import org.exbin.jaguif.action.api.clipboard.TextClipboardOperationController;
 
 /**
- * Text panel component.
+ * Syntax text panel component.
  */
 @NullMarked
 public class SyntaxTextPanelComponent implements ContextComponent, TextClipboardOperationController, CharsetEncodingState, TextFontState { // TextAppearanceState, TextColorState, 

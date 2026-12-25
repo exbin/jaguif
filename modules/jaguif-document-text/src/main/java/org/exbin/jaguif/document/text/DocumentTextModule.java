@@ -88,7 +88,6 @@ public class DocumentTextModule implements Module {
     public static final String SETTINGS_COLOR_PAGE_ID = "textColor";
 
     public static final String TXT_FILE_TYPE = "XBTextEditor.TXTFileType";
-
     public static final String TEXT_STATUS_BAR_ID = "textStatusBar";
 
     private @Nullable ResourceBundle resourceBundle;
@@ -117,14 +116,6 @@ public class DocumentTextModule implements Module {
         FrameModuleApi frameModule = App.getModule(FrameModuleApi.class);
         frameModule.registerStatusBar(MODULE_ID, TEXT_STATUS_BAR_ID, textStatusPanel);
         frameModule.switchStatusBar(TEXT_STATUS_BAR_ID);
-        // TODO
-//        JComponent editorComponent = editorProvider.getEditorComponent();
-//        if (editorComponent instanceof TextPanel) {
-//            ((TextPanel) editorComponent).registerTextStatus(textStatusPanel);
-//        }
-//        if (encodingsManager != null) {
-//            // TODO encodingsManager.setTextEncodingStatus(textStatusPanel);
-//        }
     }
 
     public void registerOptionsMenuPanels() {
@@ -349,7 +340,7 @@ public class DocumentTextModule implements Module {
 
         @Override
         public String getDescription() {
-            return "Text Files (*.txt)";
+            return resourceBundle.getString("txtFileType.description") + " (*.txt)";
         }
 
         @Override
@@ -359,9 +350,9 @@ public class DocumentTextModule implements Module {
     }
 
     /**
-     * Gets the extension part of file name.
+     * Returns the extension part of file name.
      *
-     * @param file Source file
+     * @param file source file
      * @return extension part of file name
      */
     @Nullable

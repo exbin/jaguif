@@ -37,6 +37,7 @@ import org.exbin.jaguif.App;
 import org.exbin.jaguif.language.api.LanguageModuleApi;
 import org.exbin.jaguif.text.encoding.EncodingsManager;
 import org.exbin.jaguif.document.syntax.TextPanelCompoundUndoManager;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Text editor panel.
@@ -44,16 +45,15 @@ import org.exbin.jaguif.document.syntax.TextPanelCompoundUndoManager;
 @NullMarked
 public class SyntaxTextPanel extends javax.swing.JPanel {
 
-    private final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(SyntaxTextPanel.class);
+    protected final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(SyntaxTextPanel.class);
 
-    private final TextPanelCompoundUndoManager undoManagement = new TextPanelCompoundUndoManager();
-    private boolean modified = false;
-    private Object highlight;
-    private Color foundTextBackgroundColor;
-    private Charset charset;
-    private Font defaultFont;
-    private Color[] defaultColors;
-    private CharsetChangeListener charsetChangeListener = null;
+    protected final TextPanelCompoundUndoManager undoManagement = new TextPanelCompoundUndoManager();
+    protected boolean modified = false;
+    protected @Nullable Object highlight;
+    protected Color foundTextBackgroundColor;
+    protected Charset charset;
+    protected Font defaultFont;
+    protected Color[] defaultColors;
 //    private TextStatusPanel textStatus = null;
 
     public SyntaxTextPanel() {
@@ -90,11 +90,6 @@ public class SyntaxTextPanel extends javax.swing.JPanel {
                 setModified(true);
             }
         });
-
-        // TODO Selection listener
-//        textArea.getDocument().addUndoableEditListener(undoManagement::undoableEditHappened);
-//        textArea.addCaretListener((e) -> {
-//        });
     }
 
     public boolean changeLineWrap() {
@@ -287,17 +282,6 @@ public class SyntaxTextPanel extends javax.swing.JPanel {
         textArea.setText(text);
     }
 
-    public void setCharsetChangeListener(CharsetChangeListener charsetChangeListener) {
-        this.charsetChangeListener = charsetChangeListener;
-    }
-
-    public void changeCharset(Charset charset) {
-        this.charset = charset;
-        if (charsetChangeListener != null) {
-            charsetChangeListener.charsetChanged();
-        }
-    }
-
     /*    public void registerTextStatus(TextStatusPanel textStatusPanel) {
         this.textStatus = textStatusPanel;
         attachCaretListener((ChangeEvent e) -> {
@@ -323,15 +307,5 @@ public class SyntaxTextPanel extends javax.swing.JPanel {
 
     public void setEditable(boolean editable) {
         textArea.setEditable(editable);
-    }
-
-    public interface CharsetChangeListener {
-
-        public void charsetChanged();
-    }
-
-    public interface TextChangeListener {
-
-        public void textChanged();
     }
 }

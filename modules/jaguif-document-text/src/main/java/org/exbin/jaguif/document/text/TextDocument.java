@@ -216,10 +216,9 @@ public class TextDocument implements NamedDocument, ContextDocument, ComponentDo
         try {
             textPanel.getTextArea().print();
         } catch (PrinterException ex) {
-            Logger.getLogger(TextPanel.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(TextDocument.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
-    
 
     public void componentActivated(ContextStateManagement contextManager) {
         this.contextManager = contextManager;

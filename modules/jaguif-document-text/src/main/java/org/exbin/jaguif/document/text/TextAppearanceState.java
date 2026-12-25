@@ -16,7 +16,7 @@
 package org.exbin.jaguif.document.text;
 
 /**
- * Word wrapping options interface.
+ * Text appearance state interface.
  */
 public interface TextAppearanceState {
 

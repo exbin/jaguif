@@ -23,7 +23,7 @@ import org.exbin.jaguif.document.text.action.PropertiesAction;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * File properties contribution.
+ * Document properties contribution.
  */
 @NullMarked
 public class PropertiesContribution implements ActionSequenceContribution {
