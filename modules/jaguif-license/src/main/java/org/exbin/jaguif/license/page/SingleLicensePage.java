@@ -69,7 +69,7 @@ public class SingleLicensePage extends AbstractTabPagesComponent {
                     }
                 });
             } catch (IOException ex) {
-                Logger.getLogger(AboutPanel.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(SingleLicensePage.class.getName()).log(Level.SEVERE, null, ex);
             }
 
             contentLoaded = true;

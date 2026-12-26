@@ -266,7 +266,7 @@ public class DefaultTreeContributionSequenceBuilder implements TreeContributionS
                     } else {
                         Logger.getLogger(DefaultTreeContributionSequenceBuilder.class.getName()).log(Level.SEVERE, "Skipping items");
 //                        for (BuilderContributionRecord contribution : groupRecord.contributions) {
-//                            Logger.getLogger(DefaultContributionSequenceBuilder.class.getName()).log(Level.SEVERE, "item: " + contribution.contributionId);
+//                            Logger.getLogger(DefaultTreeContributionSequenceBuilder.class.getName()).log(Level.SEVERE, "item: " + contribution.contributionId);
 //                        }
                         groupRecord.contributions.clear();
                     }

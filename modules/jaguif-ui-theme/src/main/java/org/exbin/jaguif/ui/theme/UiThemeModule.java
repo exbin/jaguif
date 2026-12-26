@@ -207,7 +207,7 @@ public class UiThemeModule implements UiThemeModuleApi {
                     }
                     UIManager.setLookAndFeel(new MetalLookAndFeel());
                 } catch (UnsupportedLookAndFeelException ex) {
-                    Logger.getLogger(DarkMetalTheme.class.getName()).log(Level.SEVERE, null, ex);
+                    Logger.getLogger(UiThemeModule.class.getName()).log(Level.SEVERE, null, ex);
                 }
             }
 

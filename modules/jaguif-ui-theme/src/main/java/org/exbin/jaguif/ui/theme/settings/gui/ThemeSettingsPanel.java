@@ -26,6 +26,7 @@ import org.jspecify.annotations.NullMarked;
 import javax.swing.ComboBoxModel;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListCellRenderer;
+import javax.swing.ImageIcon;
 import javax.swing.JList;
 import org.exbin.jaguif.App;
 import org.exbin.jaguif.language.api.LanguageModuleApi;
@@ -301,7 +302,8 @@ public class ThemeSettingsPanel extends javax.swing.JPanel implements SettingsCo
             }
         });
 
-        visualThemeOptionsButton.setText(resourceBundle.getString("visualThemeOptionsButton.text")); // NOI18N
+        visualThemeOptionsButton.setIcon(new ImageIcon(getClass().getResource(resourceBundle.getString("visualThemeOptionsButton.icon"))));
+        visualThemeOptionsButton.setToolTipText(resourceBundle.getString("visualThemeOptionsButton.toolTipText")); // NOI18N
         visualThemeOptionsButton.setEnabled(false);
         visualThemeOptionsButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

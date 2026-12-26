@@ -23,7 +23,7 @@ import org.junit.Test;
 /**
  * Test for FrameAppearanceSettingsPanel.
  */
-public class AppearanceSettingsPanelTest {
+public class FrameAppearanceSettingsPanelTest {
 
     @Test
     public void testPanel() {

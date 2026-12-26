@@ -51,9 +51,9 @@ public class DefaultUndoManagerService implements UndoManagerService {
                         fileStream.close();
                     }
                 } catch (FileNotFoundException ex) {
-                    Logger.getLogger(UndoManagerServiceImpl.class.getName()).log(Level.SEVERE, null, ex);
+                    Logger.getLogger(DefaultUndoManagerService.class.getName()).log(Level.SEVERE, null, ex);
                 } catch (IOException ex) {
-                    Logger.getLogger(UndoManagerServiceImpl.class.getName()).log(Level.SEVERE, null, ex);
+                    Logger.getLogger(DefaultUndoManagerService.class.getName()).log(Level.SEVERE, null, ex);
                 }
             }
         } else {

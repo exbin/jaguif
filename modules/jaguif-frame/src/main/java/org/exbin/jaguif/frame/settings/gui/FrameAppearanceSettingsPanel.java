@@ -51,17 +51,6 @@ public class FrameAppearanceSettingsPanel extends javax.swing.JPanel implements 
         showToolbarCheckBox.setSelected(options.isShowToolBar());
         showCaptionsCheckBox.setSelected(options.isShowToolBarCaptions());
         showStatusbarCheckBox.setSelected(options.isShowStatusBar());
-
-        /* if (contextProvider != null) {
-            ContextFrame contextFrame = contextProvider.getActiveState(ContextFrame.class);
-            if (contextFrame instanceof ComponentFrame) {
-                SettingsPanelUpdater updater = new SettingsPanelUpdater(this::notifyModified);
-                ComponentFrame frame = (ComponentFrame) contextFrame;
-                updater.setCheckBoxSelected(showToolbarCheckBox, frame.isToolBarVisible());
-                updater.setCheckBoxSelected(showCaptionsCheckBox, frame.isToolBarCaptionsVisible());
-                updater.setCheckBoxSelected(showStatusbarCheckBox, frame.isStatusBarVisible());
-            }
-        } */
     }
 
     @Override
@@ -70,15 +59,6 @@ public class FrameAppearanceSettingsPanel extends javax.swing.JPanel implements 
         options.setShowToolBar(showToolbarCheckBox.isSelected());
         options.setShowToolBarCaptions(showCaptionsCheckBox.isSelected());
         options.setShowStatusBar(showStatusbarCheckBox.isSelected());
-
-        /* if (contextProvider != null) {
-            ContextFrame contextFrame = contextProvider.getActiveState(ContextFrame.class);
-            if (contextFrame instanceof ComponentFrame) {
-                FrameAppearanceSettingsApplier applier = new FrameAppearanceSettingsApplier();
-                applier.applySettings(contextFrame, settingsOptionsProvider);
-                contextProvider.notifyStateChange(ContextFrame.class, ContextFrame.ChangeType.BARS_LAYOUT_CHANGE);
-            }
-        } */
     }
 
     /**
