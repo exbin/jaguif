@@ -16,9 +16,9 @@
 package org.exbin.jaguif.ui.theme;
 
 /**
- * Metal LaF bold font mode.
+ * Metal LaF font mode.
  */
-public enum MetalLafBoltFont {
+public enum MetalLafFontMode {
     /**
      * Default font mode.
      */

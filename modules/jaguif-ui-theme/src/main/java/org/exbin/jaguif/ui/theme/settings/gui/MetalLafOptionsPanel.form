@@ -21,13 +21,13 @@
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="themeVariantComboBox" max="32767" attributes="0"/>
-                  <Component id="boldFontModeComboBox" alignment="0" max="32767" attributes="0"/>
+                  <Component id="fontModeComboBox" alignment="0" max="32767" attributes="0"/>
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="themeVariantLabel" min="-2" max="-2" attributes="0"/>
-                          <Component id="boldFontModeLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="fontModeLabel" alignment="0" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="0" pref="207" max="32767" attributes="0"/>
+                      <EmptySpace min="0" pref="212" max="32767" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
@@ -42,9 +42,9 @@
               <EmptySpace max="-2" attributes="0"/>
               <Component id="themeVariantComboBox" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
-              <Component id="boldFontModeLabel" min="-2" max="-2" attributes="0"/>
+              <Component id="fontModeLabel" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
-              <Component id="boldFontModeComboBox" min="-2" max="-2" attributes="0"/>
+              <Component id="fontModeComboBox" min="-2" max="-2" attributes="0"/>
               <EmptySpace pref="110" max="32767" attributes="0"/>
           </Group>
       </Group>
@@ -66,16 +66,16 @@
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
       </AuxValues>
     </Component>
-    <Component class="javax.swing.JLabel" name="boldFontModeLabel">
+    <Component class="javax.swing.JLabel" name="fontModeLabel">
       <Properties>
         <Property name="text" type="java.lang.String" editor="org.netbeans.modules.i18n.form.FormI18nStringEditor">
-          <ResourceString bundle="org/exbin/jaguif/ui/theme/settings/gui/resources/MetalLafOptionsPanel.properties" key="boldFontModeLabel.text" replaceFormat="resourceBundle.getString(&quot;{key}&quot;)"/>
+          <ResourceString bundle="org/exbin/jaguif/ui/theme/settings/gui/resources/MetalLafOptionsPanel.properties" key="fontModeLabel.text" replaceFormat="resourceBundle.getString(&quot;{key}&quot;)"/>
         </Property>
       </Properties>
     </Component>
-    <Component class="javax.swing.JComboBox" name="boldFontModeComboBox">
+    <Component class="javax.swing.JComboBox" name="fontModeComboBox">
       <Events>
-        <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="boldFontModeComboBoxItemStateChanged"/>
+        <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="fontModeComboBoxItemStateChanged"/>
       </Events>
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>

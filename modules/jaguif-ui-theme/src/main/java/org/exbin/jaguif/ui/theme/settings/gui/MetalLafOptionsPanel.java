@@ -22,7 +22,7 @@ import org.exbin.jaguif.language.api.LanguageModuleApi;
 import org.exbin.jaguif.options.settings.api.SettingsComponent;
 import org.exbin.jaguif.options.settings.api.SettingsModifiedListener;
 import org.exbin.jaguif.options.settings.api.SettingsOptionsProvider;
-import org.exbin.jaguif.ui.theme.MetalLafBoltFont;
+import org.exbin.jaguif.ui.theme.MetalLafFontMode;
 import org.exbin.jaguif.ui.theme.MetalLafTheme;
 import org.exbin.jaguif.ui.theme.settings.MetalLafOptions;
 import org.jspecify.annotations.Nullable;
@@ -47,9 +47,9 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
         themeVariantComboBox.addItem("Ocean");
         themeVariantComboBox.addItem("Steel");
         themeVariantComboBox.addItem("Dark");
-        boldFontModeComboBox.addItem("Default");
-        boldFontModeComboBox.addItem("Plain");
-        boldFontModeComboBox.addItem("Bold");
+        fontModeComboBox.addItem("Default");
+        fontModeComboBox.addItem("Plain");
+        fontModeComboBox.addItem("Bold");
     }
 
     @Override
@@ -68,9 +68,9 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
         }
         String fontMode = options.getFontMode();
         if (!fontMode.isEmpty()) {
-            boldFontModeComboBox.setSelectedIndex(MetalLafBoltFont.valueOf(fontMode).ordinal());
+            fontModeComboBox.setSelectedIndex(MetalLafFontMode.valueOf(fontMode).ordinal());
         } else {
-            boldFontModeComboBox.setSelectedIndex(0);
+            fontModeComboBox.setSelectedIndex(0);
         }
     }
 
@@ -78,7 +78,7 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
     public void saveToOptions(SettingsOptionsProvider settingsOptionsProvider) {
         MetalLafOptions options = settingsOptionsProvider.getSettingsOptions(MetalLafOptions.class);
         options.setMetalTheme(MetalLafTheme.values()[themeVariantComboBox.getSelectedIndex()].name());
-        options.setFontMode(MetalLafBoltFont.values()[boldFontModeComboBox.getSelectedIndex()].name());
+        options.setFontMode(MetalLafFontMode.values()[fontModeComboBox.getSelectedIndex()].name());
     }
 
     /**
@@ -92,8 +92,8 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
 
         themeVariantLabel = new javax.swing.JLabel();
         themeVariantComboBox = new javax.swing.JComboBox<>();
-        boldFontModeLabel = new javax.swing.JLabel();
-        boldFontModeComboBox = new javax.swing.JComboBox<>();
+        fontModeLabel = new javax.swing.JLabel();
+        fontModeComboBox = new javax.swing.JComboBox<>();
 
         themeVariantLabel.setText(resourceBundle.getString("themeVariantLabel.text")); // NOI18N
 
@@ -103,11 +103,11 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
             }
         });
 
-        boldFontModeLabel.setText(resourceBundle.getString("boldFontModeLabel.text")); // NOI18N
+        fontModeLabel.setText(resourceBundle.getString("fontModeLabel.text")); // NOI18N
 
-        boldFontModeComboBox.addItemListener(new java.awt.event.ItemListener() {
+        fontModeComboBox.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                boldFontModeComboBoxItemStateChanged(evt);
+                fontModeComboBoxItemStateChanged(evt);
             }
         });
 
@@ -119,12 +119,12 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(themeVariantComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(boldFontModeComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(fontModeComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(themeVariantLabel)
-                            .addComponent(boldFontModeLabel))
-                        .addGap(0, 207, Short.MAX_VALUE)))
+                            .addComponent(fontModeLabel))
+                        .addGap(0, 212, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -135,9 +135,9 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(themeVariantComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(boldFontModeLabel)
+                .addComponent(fontModeLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(boldFontModeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(fontModeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(110, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -146,13 +146,13 @@ public class MetalLafOptionsPanel extends javax.swing.JPanel implements Settings
         notifyModified();
     }//GEN-LAST:event_themeVariantComboBoxItemStateChanged
 
-    private void boldFontModeComboBoxItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_boldFontModeComboBoxItemStateChanged
+    private void fontModeComboBoxItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_fontModeComboBoxItemStateChanged
         notifyModified();
-    }//GEN-LAST:event_boldFontModeComboBoxItemStateChanged
+    }//GEN-LAST:event_fontModeComboBoxItemStateChanged
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> boldFontModeComboBox;
-    private javax.swing.JLabel boldFontModeLabel;
+    private javax.swing.JComboBox<String> fontModeComboBox;
+    private javax.swing.JLabel fontModeLabel;
     private javax.swing.JComboBox<String> themeVariantComboBox;
     private javax.swing.JLabel themeVariantLabel;
     // End of variables declaration//GEN-END:variables

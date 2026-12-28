@@ -167,8 +167,8 @@ public class UiThemeModule implements UiThemeModuleApi {
             MetalLafOptions metalLafOptions = new MetalLafOptions(optionsModule.getAppOptions());
             String fontMode = metalLafOptions.getFontMode();
             if (!fontMode.isEmpty()) {
-                MetalLafBoltFont boldFont = MetalLafBoltFont.valueOf(fontMode);
-                switch (boldFont) {
+                MetalLafFontMode metalFontMode = MetalLafFontMode.valueOf(fontMode);
+                switch (metalFontMode) {
                     case PLAIN:
                         UIManager.put("swing.boldMetal", Boolean.FALSE);
                         break;
