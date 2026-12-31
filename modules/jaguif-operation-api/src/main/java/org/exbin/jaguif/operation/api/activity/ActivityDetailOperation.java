@@ -13,20 +13,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.exbin.jaguif.progress.api;
+package org.exbin.jaguif.operation.api.activity;
 
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Operation activity detail.
+ * Operation capable reporting progress.
  */
 @NullMarked
-public interface TextActivityDetail extends ActivityDetail {
+public interface ActivityDetailOperation {
 
     /**
-     * Returns text description of the detail or empty string.
+     * Returns activity detail like for example transfer rate.
      *
-     * @return activity detail
+     * @return progress state of the operation or -1 if unknown
      */
-    String getText();
+    OperationActivity getOperationActivityDetail();
 }

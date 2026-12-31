@@ -13,15 +13,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.exbin.jaguif.progress;
+package org.exbin.jaguif.operation.api.activity;
 
 import org.jspecify.annotations.NullMarked;
-import org.exbin.jaguif.progress.api.ProgressModuleApi;
 
 /**
- * Support for operations with progress state module.
+ * Operation activity text.
  */
 @NullMarked
-public class ProgressModule implements ProgressModuleApi {
+public interface OperationActivityText extends OperationActivity {
 
+    /**
+     * Returns text description or empty string.
+     *
+     * @return activity description
+     */
+    String getText();
 }

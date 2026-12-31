@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.exbin.jaguif.progress.api;
+package org.exbin.jaguif.operation.api.activity;
 
 /**
  * Operation activity detail.
  */
-public interface ActivityDetail {
+public interface OperationActivity {
 
 }
