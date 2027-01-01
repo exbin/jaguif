@@ -18,7 +18,7 @@ package org.exbin.jaguif.operation.api.activity;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Operation capable reporting activity state.
+ * Operation activity state listener.
  */
 @NullMarked
 public interface OperationActivityListener {

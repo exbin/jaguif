@@ -16,7 +16,7 @@
 package org.exbin.jaguif.operation.api.activity;
 
 /**
- * Operation activity detail.
+ * Operation activity.
  */
 public interface OperationActivity {
 

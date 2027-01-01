@@ -79,6 +79,7 @@ public class CatalogModuleDetailOperation implements Runnable, CancellableOperat
         return -1;
     }
 
+    @NullMarked
     public interface Output {
 
         void outputModuleDetail(String details);

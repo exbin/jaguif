@@ -18,15 +18,15 @@ package org.exbin.jaguif.operation.api.activity;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Operation capable reporting progress.
+ * Operation capable of reporting activity state.
  */
 @NullMarked
 public interface ActivityDetailOperation {
 
     /**
-     * Returns activity detail like for example transfer rate.
+     * Returns activity state like for example transfer rate.
      *
-     * @return progress state of the operation or -1 if unknown
+     * @return state of the operation
      */
-    OperationActivity getOperationActivityDetail();
+    OperationActivity getOperationActivity();
 }
